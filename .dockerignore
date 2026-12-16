@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!runtime/
+!runtime/**
+!site/
+!site/**
+site/dist
+**/node_modules
