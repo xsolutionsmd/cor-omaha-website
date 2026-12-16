@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "repo": "xsolutionsmd/cor-omaha-website",
+  "slug": "cor-omaha",
+  "hostname": "new.coromaha.org",
+  "port": 8080,
+  "image": "ghcr.io/xsolutionsmd/cor-omaha-website",
+  "mode": "stateless",
+  "architecture": "arm64",
+  "network": "xsolutions-proxy",
+  "environments": [
+    {
+      "name": "production",
+      "branch": "main",
+      "slug": "cor-omaha",
+      "hostname": "new.coromaha.org",
+      "image": "ghcr.io/xsolutionsmd/cor-omaha-website"
+    }
+  ]
+}

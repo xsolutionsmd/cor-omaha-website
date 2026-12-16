@@ -1,0 +1,11 @@
+[Unit]
+Description=Check cor-omaha approved releases
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=cor-omaha-update.service
+
+[Install]
+WantedBy=timers.target
