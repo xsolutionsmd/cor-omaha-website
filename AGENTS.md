@@ -8,6 +8,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 
 - [docs/idea.md](docs/idea.md): what this is for and what it is not.
 - [docs/decisions.md](docs/decisions.md): what is decided. Check before changing how something works.
+- [docs/design.md](docs/design.md): the design the site must follow (menu, page map, home page, the Get Help page, the look, the rules for older users).
 - [KEEP.md](KEEP.md): what a person does here and must keep working.
 - `docs/private.md`: accounts, logins and people. Git ignores it because the repo is public; it exists only in the project folder on Malcolm's server. Never copy its contents into a tracked file, a commit message or a pull request.
 - `site/`: the website's source. Words are in `site/pages/` (same path as the page's address), the menu in `site/menu.json`, the shared frame in `site/layout.html`, the look in `site/style.css`. `Dockerfile` and `runtime/` turn it into the container.
@@ -36,7 +37,8 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 1. coromaha.org already points at the Oracle server. Whatever the shared Caddy does for `coromaha.org` is what the public sees, so never remove that route without its replacement in the same reload. If Derek ever restores WordPress's default A records, the old site comes back at once.
 2. The mail records on coromaha.org are the church's email. Never edit or remove them.
 3. This repo is public. Logins, card details and people's personal details never go in tracked files; they belong in `docs/private.md`.
-4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Add this site's route; never recreate the gateway or touch another site's files.
+4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Add this site's route; never recreate the gateway or touch another site's files. Back up `/opt/xsolutions-gateway/config/Caddyfile` into `/opt/xsolutions-gateway/backups/`, validate a staged copy, then reload. The copy of that file in the `xsolutions-website` repo is from September 2026 and far behind the server, so the server's file is the truth.
+5. The GitHub login on Malcolm's server cannot push files under `.github/workflows/` (it lacks the `workflow` permission). Derek's PC login can: send that one change there over the T3 link.
 
 ## Commands
 
