@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import './build.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
@@ -48,6 +49,9 @@ async function get(path, from = '', status = 200) {
 try {
   const sitemap = String(await get('/sitemap.xml'))
   const css = String(await get('/style.css'))
+  // A returning visitor must not get new pages with yesterday's stylesheet.
+  const version = createHash('sha256').update(css).digest('hex').slice(0, 10)
+  assert(String(await get('/')).includes(`href="/style.css?v=${version}"`), 'Home page does not link the current stylesheet version')
   assert(String(await get('/robots.txt')).includes('https://coromaha.org/sitemap.xml'))
   for (const [, font] of css.matchAll(/url\(([^)]+)\)/g)) await get(font, 'style.css')
   const missing = '/not-a-page/'
