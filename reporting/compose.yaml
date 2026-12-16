@@ -24,6 +24,23 @@ services:
       options:
         max-size: "5m"
         max-file: "2"
+  staff:
+    image: cor-omaha-staff:local
+    restart: unless-stopped
+    env_file: [report.env]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 128m
+    volumes:
+      - ./data:/data:ro
+    networks:
+      proxy:
+        aliases: [cor-omaha-staff]
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
 networks:
   proxy:
     external: true

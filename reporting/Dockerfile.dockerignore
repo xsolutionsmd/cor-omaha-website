@@ -1,0 +1,11 @@
+**
+!reporting/requirements.txt
+!reporting/app.py
+!reporting/stats.py
+!reporting/report.css
+!reporting/templates/*.html
+!site/style.css
+!site/fonts/*
+!site/images/resurrection.png
+!site/images/favicon.png
+!site/images/red-doors.jpg
