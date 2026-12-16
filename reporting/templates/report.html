@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% macro rows(items, maximum) %}
+<ul>
+  {% for name, count in items %}
+    <li {% if name == 'Get Help' %}class="highlight"{% endif %}>
+      <span>{{ name }}</span><strong>{{ "{:,}".format(count) }}</strong>
+      <progress value="{{ count }}" max="{{ maximum }}" aria-hidden="true"></progress>
+    </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% block main %}
+<main class="report wrap">
+  <div class="heading">
+    <h1>Website visits</h1>
+    {% if date %}<p>{{ date }}</p>{% endif %}
+  </div>
+  {% if periods %}
+    {% set selected = periods[period] %}
+    <nav aria-label="Choose a time period">
+      {% for key, data in periods.items() %}
+        <a href="/?period={{ key }}" {% if key == period %}aria-current="page"{% endif %}>
+          <span class="period">This {{ key }}</span>
+          <span class="dates">{{ data.dates }}</span>
+          <span class="count"><strong>{{ "{:,}".format(data.total) }}</strong> visitor{{ '' if data.total == 1 else 's' }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+    {% if selected.total %}
+      <section class="pantry">
+        <div>
+          <h2>Food pantry and help</h2>
+          <p>{% if selected.help and selected.total == 1 %}One visitor opened{% elif selected.help %}<strong>{{ "{:,}".format(selected.help) }} of {{ "{:,}".format(selected.total) }}</strong> visitors opened{% else %}No one has opened{% endif %} <strong>Get Help</strong> this {{ period }}{% if not selected.help %} yet{% endif %}. That’s where we list food pantry dates.</p>
+        </div>
+      </section>
+      <div class="details">
+        <section class="paper pages">
+          <h2>Pages people read</h2>
+          <p class="note">Visitors may read more than one page.</p>
+          {{ rows(selected.pages, selected.total) }}
+        </section>
+        <section class="paper">
+          <h2>How they found us</h2>
+          {{ rows(selected.sources, selected.total) }}
+        </section>
+        <section class="paper">
+          <h2>Devices they used</h2>
+          <p class="note">Estimated from screen size.</p>
+          {{ rows(selected.devices, selected.total) }}
+        </section>
+      </div>
+      <p class="note info">Each visitor counts once per page this {{ period }}. Someone who comes back later or uses a different device may count again. All dates use Omaha time.</p>
+    {% else %}
+      <section class="paper empty">
+        <svg viewBox="0 0 88 96" aria-hidden="true">
+          <path d="M6 88h76M12 81h64M19 81V40Q20 17 44 5Q68 17 69 40V81M26 81V40Q27 22 44 13Q61 22 62 40V81M26 41H62M44 41V14M26 41L52 20M62 41L36 20"/>
+          <path d="M30 45H58V80H30Z" fill="currentColor"/>
+          <path stroke="#fffefa" d="M44 46V80M38 64H41M47 64H50"/>
+        </svg>
+        <h2>No visits yet this {{ period }}</h2>
+        <p>When someone visits the church website, you’ll see which pages they read, including Get Help and its food pantry information.</p>
+        <p class="note">New visits can take a few minutes to appear.</p>
+        <a class="button outline" href="/?period={{ period }}">Refresh report</a>
+      </section>
+    {% endif %}
+  {% else %}
+    <section class="paper empty">
+      <h2>Visits are unavailable right now</h2>
+      <p>Please try again in a few minutes.</p>
+      <a class="button outline" href="/?period={{ period }}">Try again</a>
+    </section>
+  {% endif %}
+</main>
+{% endblock %}

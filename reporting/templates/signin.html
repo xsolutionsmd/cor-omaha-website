@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ "Check your email" if verifying else "Staff sign-in" }} | Website visits{% endblock %}
+{% block main %}
+<main class="login wrap">
+  <div class="paper entrance">
+    <div class="photo"><img src="/images/red-doors.jpg" alt="" width="1280" height="1280"></div>
+    <div class="fields">
+      <p class="label">Staff sign-in</p>
+      {% if verifying %}
+        <h1>Check your email</h1>
+        {% if error %}
+          <p role="alert">That code didn’t work. Check the six digits or request a new code.</p>
+        {% else %}
+          <p>If <strong>{{ email }}</strong> is on the staff list, you’ll receive a code. Use it within 10 minutes of your first request.</p>
+        {% endif %}
+        <form method="post" action="/signin">
+          <input type="hidden" name="email" value="{{ email }}">
+          <label for="code">6-digit code</label>
+          <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+          <button class="button">View website visits</button>
+        </form>
+        <p class="note">No email? Check your spam folder or try again in 15 minutes.</p>
+        <a href="/">Start over</a>
+      {% else %}
+        <h1>Website visits</h1>
+        <p>See how people find our church online and which pages they read.</p>
+        <form method="post" action="/code">
+          <label for="email">Work email</label>
+          <input id="email" type="email" name="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+          <button class="button">Email me a sign-in code</button>
+        </form>
+        <p class="note">No password needed. Only invited staff can sign in.</p>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,4 +1,14 @@
-# cor-omaha-website: visitor counts for staff (GoatCounter, reporting/compose.yaml).
+# The public website still counts visits even if the staff report is down.
 reporting.coromaha.org {
-    reverse_proxy cor-omaha-reporting:8080
+	@tracking path /count.js /count
+	handle @tracking {
+		reverse_proxy cor-omaha-reporting:8080 {
+			header_up -Cookie
+			header_up -Authorization
+			header_down -Set-Cookie
+		}
+	}
+	handle {
+		reverse_proxy cor-omaha-staff:8080
+	}
 }

@@ -8,3 +8,6 @@ node_modules/
 # The reporting tool's mail login and its counts, if the recipe is ever run from a checkout.
 /reporting/.env
 /reporting/data/
+/reporting/report.env
+/reporting/__pycache__/
+/reporting/.venv/
