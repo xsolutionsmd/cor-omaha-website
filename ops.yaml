@@ -1,11 +1,16 @@
 version: 1
-build:
-  dockerfile: Dockerfile
-  context: .
+database: none
 web:
   port: 8080
   health: /health
 release:
-  style: standard
+  style: careful
   owners:
-  - derek
+    - derek
+  copy_production: false
+sandbox:
+  internet: false
+dev:
+  enabled: true
+  branch: dev
+  deploy: deploy
