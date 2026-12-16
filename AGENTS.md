@@ -17,6 +17,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 ## The facts
 
 - The church: 3004 Belvedere Blvd, Omaha, NE 68111, (402) 455-7015, cor.omaha@gmail.com. Priest and rector: the Rev. Toni Anderson.
+- The code's main copy is Derek's Gitea, https://git.xsolutionsmd.com/xsolutionsmd/cor-omaha-website (`origin` here, since December 16, 2026). It has two lasting branches, `main` (what is released) and `dev`; work branches come off `dev`. GitHub (`github` here) is a copy the server overwrites every minute, kept because GitHub still builds the releases until this site moves onto Roost.
 - The new site went live at https://coromaha.org/ on December 16, 2026. It shares the `cor-omaha:8080` container with https://new.coromaha.org/, the preview marked noindex. `www` redirects to the public domain.
 - The old site is still on WordPress.com (Business plan, renews October 16, 2027). Its original pages and media were exported before launch.
 - Google Calendar supplies the agenda on Events and Get Help. Visit and Worship embeds Google Maps. Give links to Realm and Watch Online to YouTube. Contact and weekly signup use email instead of Constant Contact.
@@ -39,11 +40,12 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 2. The mail records on coromaha.org are the church's email (five Google MX records, SPF, DMARC, the Google verification record). They now live in Cloudflare. Never edit or remove them, and never switch any record to "Proxied".
 3. This repo is public. Logins, card details and people's personal details never go in tracked files; they belong in `docs/private.md`.
 4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Keep this site's two routes and the www redirect. Never recreate the gateway or touch another site's files. Back up `/opt/xsolutions-gateway/config/Caddyfile` into `/opt/xsolutions-gateway/backups/`, validate a staged copy, then reload. The copy of that file in the `xsolutions-website` repo is from September 2026 and far behind the server, so the server's file is the truth.
-5. The GitHub login on Malcolm's server cannot push files under `.github/workflows/` (it lacks the `workflow` permission). Derek's PC login can: send that one change there over the T3 link.
+5. Never push or merge on GitHub. The mirror on the Oracle server (`xsolutions-github-mirror`) replaces GitHub's branches with Gitea's every minute, so a branch pushed there is deleted and a merge made there is undone. Push to `origin` and open pull requests in Gitea.
+6. A change under `.github/workflows/` now reaches GitHub through that mirror's own key. This has not been tried yet: after the first one, check the mirror's result on the server (`systemctl status xsolutions-github-mirror.service`).
 
 ## Commands
 
 - Build: `node site/build.mjs` (Node 24, no install step). Output goes to `site/dist/`.
 - Check: `node site/check.mjs` builds, serves the result and tests every page, old address, link and image. The container build runs it too.
-- Release: merge a checked pull request into `main`. GitHub builds the image and the server's updater picks it up; see `docs/ORACLE_DEPLOYMENT.md`.
+- Release: merge a pull request into `main` in Gitea. The mirror carries it to GitHub within a minute, GitHub builds the image and the server's updater picks it up; see `docs/ORACLE_DEPLOYMENT.md`.
 - On the server: `sudo systemctl start cor-omaha-update.service` applies the latest release now; `sudo cat /var/lib/cor-omaha-deploy/current.json` shows what is running.
