@@ -23,7 +23,7 @@ SESSION = 12 * 3600
 CODE = 600
 
 
-def mailer(url):
+def mailer(url, sender=None):
     try:
         smtp = urlsplit(url)
         user, password = unquote(smtp.username), unquote(smtp.password)
@@ -36,7 +36,7 @@ def mailer(url):
 
     def send(to, code):
         message = EmailMessage()
-        message["From"] = f"Church of the Resurrection <{user}>"
+        message["From"] = f"Church of the Resurrection <{sender or user}>"
         message["To"] = to
         message["Subject"] = "Your sign-in code for Website visits"
         message.set_content(f"Your code is {code}.\n\nEnter it on the Website visits page within "
@@ -167,6 +167,6 @@ def create_app(invited, send, read, origin=ORIGIN, clock=monotonic):
 
 
 if __name__ == "__main__":
-    app = create_app(os.environ["REPORT_STAFF"].split(","), mailer(os.environ["REPORT_SMTP"]),
+    app = create_app(os.environ["REPORT_STAFF"].split(","), mailer(os.environ["REPORT_SMTP"], os.environ.get("REPORT_FROM")),
                      lambda: report("/data/db.sqlite3"))
     serve(app, host="0.0.0.0", port=8080, max_request_body_size=4096)

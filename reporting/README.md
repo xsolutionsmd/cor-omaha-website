@@ -25,7 +25,7 @@ ssh derek-oracle "sudo -u '#1000' python3 -B - /opt/cor-omaha-reporting/data/db.
 Build from the checkout root with `sudo docker build -f reporting/Dockerfile -t cor-omaha-staff:local .`. The demo and tests stay out of the image. Put `compose.yaml` in the existing `/opt/cor-omaha-reporting`. Keep its `.env` and `data/` in place. Create root-only `report.env` (0600) there with two settings.
 
 - `REPORT_STAFF` holds the invited email addresses separated by commas.
-- `REPORT_SMTP` holds the mail relay URL. Use `smtps://USER:PASSWORD@smtp.gmail.com:465` or `smtp://USER:PASSWORD@smtp.gmail.com:587` with STARTTLS. URL-encode both fields. The full login email is the sender.
+- `REPORT_SMTP` holds the mail relay URL. Use `smtps://USER:PASSWORD@smtp.gmail.com:465` or `smtp://USER:PASSWORD@smtp.gmail.com:587` with STARTTLS. URL-encode both fields. The full login email is the sender, unless `REPORT_FROM` names another address that mail login may send as (the church's address, once it is confirmed as a "Send mail as" address on that Gmail).
 
 Run `sudo docker compose up -d --no-deps --wait staff` there after any change. Recreating the staff service clears codes and sessions. Codes last 10 minutes with five guesses. Resends keep the same code, limited to three emails per address in 15 minutes. Sessions last 12 hours or until sign-out. Keep one instance.
 
