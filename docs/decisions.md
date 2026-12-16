@@ -17,6 +17,7 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 - **The preview lives at new.coromaha.org.** Derek added that A record (129.213.141.197) on December 16, 2026. Releases are checked against it, so it stays after the switch.
 - **coromaha.org already points at the server.** Derek saved the A record (name blank, 129.213.141.197) on December 16, 2026, before the new site existed. The domain stays registered at WordPress.com ($12 a year, renews June 28, 2027); `www` follows the root.
 - **coromaha.org has served the new site since December 16, 2026.** After the preview passed, the shared Caddy switched from the WordPress bridge to `cor-omaha:8080`. The `www` redirect, DNS, email and WordPress plan stayed unchanged.
+- **Manage the church's DNS from Derek's Cloudflare account.** "add the churches domain to my cloudflare to manage from there then." He wanted any number of subdomains without adding a record each time, which WordPress's DNS does not allow. Keep every record "DNS only" so traffic goes straight to the server's Caddy. (Decided, December 16, 2026)
 - **Never touch the mail records.** Five Google MX records, the SPF record, DMARC and the Google site verification record stay exactly as they are.
 - **Do not cancel the WordPress Business plan until the new site is live on coromaha.org.** It is paid through October 16, 2027 ($300), so that date is the deadline, not a reason to rush.
 

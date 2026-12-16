@@ -21,7 +21,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 - The old site is still on WordPress.com (Business plan, renews October 16, 2027). Its original pages and media were exported before launch.
 - Google Calendar supplies the agenda on Events and Get Help. Visit and Worship embeds Google Maps. Give links to Realm and Watch Online to YouTube. Contact and weekly signup use email instead of Constant Contact.
 - Derek is signed in to the church's Gmail and WordPress accounts on his own PC and forwards or screenshots what is needed. Agents have no working sign-in to either.
-- The domain's DNS is hosted by WordPress.com and only Derek can edit it (he is signed in on his PC). Records he added December 16, 2026: `@` and `new`, both A records to 129.213.141.197.
+- The domain is registered at WordPress.com ($12 a year), with its name servers set to Cloudflare's (`dave.ns.cloudflare.com`, `gwen.ns.cloudflare.com`) since December 16, 2026. Its DNS records live in Derek's own Cloudflare account, the one that also holds xsolutionsmd.com; he signs in with Google, and the `derek` server browser can open it. Every record is "DNS only", and a wildcard `*` record sends any subdomain to the server, so a new address only needs a route in the shared Caddy. WordPress's own DNS still holds the old record set as a fallback and refuses wildcards.
 
 ## How we work
 
@@ -35,8 +35,8 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 
 ## Ways to hurt yourself
 
-1. coromaha.org already points at the Oracle server. Whatever the shared Caddy does for `coromaha.org` is what the public sees, so never remove that route without its replacement in the same reload. If Derek ever restores WordPress's default A records, the old site comes back at once.
-2. The mail records on coromaha.org are the church's email. Never edit or remove them.
+1. coromaha.org points at the Oracle server. Whatever the shared Caddy does for `coromaha.org` is what the public sees, so never remove that route without its replacement in the same reload. To bring the old WordPress site back in an emergency, point the `@` record in Cloudflare at WordPress (192.0.78.250 and 192.0.78.146), or set the name servers in WordPress back to WordPress's own and restore its default A records.
+2. The mail records on coromaha.org are the church's email (five Google MX records, SPF, DMARC, the Google verification record). They now live in Cloudflare. Never edit or remove them, and never switch any record to "Proxied".
 3. This repo is public. Logins, card details and people's personal details never go in tracked files; they belong in `docs/private.md`.
 4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Keep this site's two routes and the www redirect. Never recreate the gateway or touch another site's files. Back up `/opt/xsolutions-gateway/config/Caddyfile` into `/opt/xsolutions-gateway/backups/`, validate a staged copy, then reload. The copy of that file in the `xsolutions-website` repo is from September 2026 and far behind the server, so the server's file is the truth.
 5. The GitHub login on Malcolm's server cannot push files under `.github/workflows/` (it lacks the `workflow` permission). Derek's PC login can: send that one change there over the T3 link.
