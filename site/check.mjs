@@ -105,15 +105,15 @@ try {
       }
     }
     if (path === '/get-help/') {
-      assert(main.includes(call + '>Call to confirm before you travel.</a>'))
-      assert(main.includes('Walk-in Pantry') && main.includes('Drive-Up Food Pantry'))
+      assert(main.includes(call + '>Please call ahead.</a>'))
+      assert(main.includes('Pantry days are on our calendar below.'))
     }
     const calendars = main.match(/<iframe[^>]+calendar\.google\.com[^>]+>/g) ?? []
     assert.equal(calendars.length, Number(['/events/', '/get-help/'].includes(path)))
     for (const frame of calendars) {
       assert(frame.includes('loading="lazy"') && frame.includes('src="https://calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&amp;ctz=America%2FChicago&amp;mode=AGENDA'))
       const [before, after] = main.split(frame)
-      const fallback = 'Calendar not showing? Call (402) 455-7015'
+      const fallback = 'Can’t see the calendar? Call us at (402) 455-7015.'
       assert(before.includes(fallback) && after.includes(call + '>' + fallback) && after.includes('Open the calendar</a>'))
     }
     if (path === '/worship/') assert(main.includes('src="https://www.google.com/maps?') && main.includes('>Directions</a>'))
