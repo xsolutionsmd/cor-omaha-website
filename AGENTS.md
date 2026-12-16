@@ -6,7 +6,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 
 ## Where things are
 
-- [archive/wordpress-2026-12/](archive/wordpress-2026-12/): the old WordPress site saved for emergency restoration without a WordPress subscription.
+- [archive/wordpress-2026-12/](archive/wordpress-2026-12/): the old WordPress site saved for emergency restoration without a WordPress subscription, also served read-only (noindex) at https://old.coromaha.org/ from `/opt/cor-omaha-old` on Oracle.
 - [docs/idea.md](docs/idea.md): what this is for and what it is not.
 - [docs/decisions.md](docs/decisions.md): what is decided. Check before changing how something works.
 - [docs/design.md](docs/design.md): the design the site must follow (menu, page map, home page, the Get Help page, the look, the rules for older users).
