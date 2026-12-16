@@ -127,7 +127,7 @@ header { background: var(--paper); border-bottom: var(--rule); position: relativ
 .wide { display: none; gap: 32px }
 header nav a:not(.button), summary, article nav a { color: var(--ink); font: 600 var(--t-ui)/1.3 var(--sans) }
 nav a { text-decoration: none }
-.wide a[aria-current] { text-decoration: underline 3px var(--wine) }
+header a[aria-current] { text-decoration: underline 3px var(--wine) }
 summary {
   cursor: pointer;
   list-style: none;
