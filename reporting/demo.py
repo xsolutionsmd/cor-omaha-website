@@ -16,9 +16,11 @@ NOW = datetime(2026, 12, 16, 12, tzinfo=OMAHA)
 def seed(path, full=True):
     db = sqlite3.connect(path)
     db.executescript("""
-      create table hits(hit_id integer primary key, site_id, path_id, ref_id, session, width, created_at text);
       create table paths(path_id, site_id, path, event);
       create table refs(ref_id, ref);
+      create table hit_counts(site_id, path_id, hour text, total integer);
+      create table ref_counts(site_id, path_id, ref_id, hour text, total integer);
+      create table size_stats(site_id, path_id, day text, width integer, count integer);
       insert into paths values (1,1,'/',0), (2,1,'/get-help',0), (3,1,'/worship',0),
         (4,1,'/events',0), (5,1,'/about-us',0), (6,1,'/get-involved',0);
       insert into refs values (1,'Google'), (2,''), (3,'Facebook'), (4,'example.org');
@@ -26,12 +28,15 @@ def seed(path, full=True):
     if full:
         for i in range(346):
             when = (NOW - timedelta(days=i // 64)).astimezone(timezone.utc)
-            for page in [1, 2, 3, 4, 5, 6, 1]:
+            hour = when.strftime("%Y-%m-%d %H:00:00")
+            day = when.strftime("%Y-%m-%d")
+            for page in [1, 2, 3, 4, 5, 6]:
                 if (i % 128 + page * 13) % 128 < [0, 94, 42, 35, 23, 12, 8][page]:
                     ref = 1 + sum(i % 128 >= n for n in (66, 101, 121))
                     width = [390, 1440, 820][sum(i % 128 >= n for n in (81, 120))]
-                    db.execute("insert into hits values(null,1,?,?,?,?,?)",
-                               (page, ref, i + 1, width, when.strftime("%Y-%m-%d %H:%M:%S")))
+                    db.execute("insert into hit_counts values(1,?,?,1)", (page, hour))
+                    db.execute("insert into ref_counts values(1,?,?,?,1)", (page, ref, hour))
+                    db.execute("insert into size_stats values(1,?,?,?,1)", (page, day, width))
     db.commit()
     db.close()
 

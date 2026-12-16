@@ -8,43 +8,46 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 OMAHA = ZoneInfo("America/Chicago")
-PAGES = {
-    "": "Home", "/worship": "Visit and Worship", "/get-help": "Get Help",
-    "/events": "Events", "/get-involved": "Get Involved", "/about-us": "About",
-}
+PAGES = ("Home", "Visit and Worship", "Get Help", "Events", "Get Involved", "About")
 
-# Count each anonymous session once per period and once per page. Only its
-# first page supplies the arrival source and estimated device. Never display
-# visitor-supplied text (paths, search terms, referrer URLs or page titles).
+# GoatCounter flushes raw hits into hit_counts, ref_counts and size_stats.
+# Never display visitor-supplied text (paths, search terms, referrer URLs or page titles).
 QUERY = """
-with visits as (
-  select coalesce(nullif(session, zeroblob(16)), hit_id) as visitor,
-         hit_id, created_at, width, ref_id, page_name(path) as page
-  from hits join paths using (site_id, path_id)
-  where site_id = 1 and event = 0 and created_at >= ? and created_at < ?
-), arrivals as (
-  select *, row_number() over (partition by visitor order by created_at, hit_id) as n
-  from visits
-)
-select 'page', page, count(distinct visitor) from visits group by page
+select 'page', case lower(rtrim(substr(p.path, 1, instr(p.path || '?', '?') - 1), '/'))
+  when '' then 'Home'
+  when '/worship' then 'Visit and Worship'
+  when '/get-help' then 'Get Help'
+  when '/events' then 'Events'
+  when '/get-involved' then 'Get Involved'
+  when '/about-us' then 'About'
+  else 'Other pages' end as page, sum(hc.total)
+from hit_counts hc join paths p using (site_id, path_id)
+where hc.site_id = 1 and p.event = 0 and hc.hour >= ? and hc.hour < ?
+group by page
 union all
 select 'source', case
-  when ref is null or ref = '' then 'Direct or unknown'
-  when lower(ref) in ('google','google.com','www.google.com') then 'Google'
-  when lower(ref) in ('facebook','facebook.com','m.facebook.com','l.facebook.com',
-                      'lm.facebook.com','www.facebook.com') then 'Facebook'
-  when lower(ref) = 'email' then 'Email'
-  when lower(ref) in ('bing','bing.com','www.bing.com','duckduckgo','duckduckgo.com','yahoo') then 'Other search engines'
-  when lower(ref) like '%coromaha.org%' then 'Direct or unknown'
-  else 'Other websites' end as source, count(*)
-from arrivals left join refs using (ref_id) where n = 1 group by source
+  when r.ref is null or r.ref = '' then 'Direct or unknown'
+  when lower(r.ref) in ('google','google.com','www.google.com') then 'Google'
+  when lower(r.ref) in ('facebook','facebook.com','m.facebook.com','l.facebook.com',
+                        'lm.facebook.com','www.facebook.com') then 'Facebook'
+  when lower(r.ref) = 'email' then 'Email'
+  when lower(r.ref) in ('bing','bing.com','www.bing.com','duckduckgo','duckduckgo.com','yahoo') then 'Other search engines'
+  when lower(r.ref) like '%coromaha.org%' then 'Direct or unknown'
+  else 'Other websites' end as source, sum(rc.total)
+from ref_counts rc
+join paths p using (site_id, path_id)
+left join refs r using (ref_id)
+where rc.site_id = 1 and p.event = 0 and rc.hour >= ? and rc.hour < ?
+group by source
 union all
 select 'device', case
-  when width is null or width <= 0 then 'Unknown'
-  when width <= 600 then 'Phone'
-  when width <= 1000 then 'Tablet'
-  else 'Computer' end as device, count(*)
-from arrivals where n = 1 group by device
+  when ss.width is null or ss.width <= 0 then 'Unknown'
+  when ss.width <= 600 then 'Phone'
+  when ss.width <= 1000 then 'Tablet'
+  else 'Computer' end as device, sum(ss.count)
+from size_stats ss join paths p using (site_id, path_id)
+where ss.site_id = 1 and p.event = 0 and ss.day >= ? and ss.day <= ?
+group by device
 """
 
 
@@ -56,15 +59,20 @@ def report(database, now=None):
     def utc(day):
         return day.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
+    end_hour = utc(today + timedelta(days=1))
+    end_day = max(today.date(), now.astimezone(timezone.utc).date()).isoformat()
+
     periods = {}
     with closing(sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)) as db:
-        db.create_function("page_name", 1, lambda path: PAGES.get(path.split("?")[0].rstrip("/"), "Other pages"))
         db.execute("pragma temp_store = memory")
         db.execute("begin")
         for period, start in starts.items():
-            pages = Counter(dict.fromkeys(PAGES.values(), 0))
+            pages = Counter(dict.fromkeys(PAGES, 0))
             sources, devices = Counter(), Counter()
-            for kind, key, count in db.execute(QUERY, (utc(start), utc(today + timedelta(days=1)))):
+            start_hour = utc(start)
+            start_day = start.strftime("%Y-%m-%d")
+            params = (start_hour, end_hour, start_hour, end_hour, start_day, end_day)
+            for kind, key, count in db.execute(QUERY, params):
                 if kind == "page":
                     pages[key] = count
                 elif kind == "source":
@@ -74,9 +82,11 @@ def report(database, now=None):
             dates = start.strftime("%b %-d")
             if start != today:
                 dates += " to " + today.strftime("%b %-d" if start.month != today.month else "%-d")
-            periods[period] = dict(dates=dates, total=sum(devices.values()), help=pages["Get Help"],
-                                   pages=pages.most_common(), sources=sources.most_common(),
-                                   devices=devices.most_common())
+            total = sum(pages.values())
+            periods[period] = dict(dates=dates, total=total, help=pages["Get Help"],
+                                   pages=pages.most_common(),
+                                   sources=sources.most_common(), source_total=sum(sources.values()) or total,
+                                   devices=devices.most_common(), device_total=sum(devices.values()) or total)
     return dict(periods=periods, date=now.strftime("%A, %B %-d, %Y"))
 
 

@@ -22,7 +22,7 @@
         <a href="/?period={{ key }}" {% if key == period %}aria-current="page"{% endif %}>
           <span class="period">This {{ key }}</span>
           <span class="dates">{{ data.dates }}</span>
-          <span class="count"><strong>{{ "{:,}".format(data.total) }}</strong> visitor{{ '' if data.total == 1 else 's' }}</span>
+          <span class="count"><strong>{{ "{:,}".format(data.total) }}</strong> visit{{ '' if data.total == 1 else 's' }}</span>
         </a>
       {% endfor %}
     </nav>
@@ -30,26 +30,26 @@
       <section class="pantry">
         <div>
           <h2>Food pantry and help</h2>
-          <p>{% if selected.help and selected.total == 1 %}One visitor opened{% elif selected.help %}<strong>{{ "{:,}".format(selected.help) }} of {{ "{:,}".format(selected.total) }}</strong> visitors opened{% else %}No one has opened{% endif %} <strong>Get Help</strong> this {{ period }}{% if not selected.help %} yet{% endif %}. That’s where we list food pantry dates.</p>
+          <p>{% if selected.help == 1 %}There was <strong>1 visit</strong> to{% elif selected.help %}There were <strong>{{ "{:,}".format(selected.help) }} visits</strong> to{% else %}No one has visited{% endif %} <strong>Get Help</strong> this {{ period }}{% if not selected.help %} yet{% endif %}. That’s where we list food pantry dates.</p>
         </div>
       </section>
       <div class="details">
         <section class="paper pages">
           <h2>Pages people read</h2>
-          <p class="note">Visitors may read more than one page.</p>
+          <p class="note">Most-read pages first.</p>
           {{ rows(selected.pages, selected.total) }}
         </section>
         <section class="paper">
           <h2>How they found us</h2>
-          {{ rows(selected.sources, selected.total) }}
+          {{ rows(selected.sources, selected.source_total) }}
         </section>
         <section class="paper">
           <h2>Devices they used</h2>
           <p class="note">Estimated from screen size.</p>
-          {{ rows(selected.devices, selected.total) }}
+          {{ rows(selected.devices, selected.device_total) }}
         </section>
       </div>
-      <p class="note info">Each visitor counts once per page this {{ period }}. Someone who comes back later or uses a different device may count again. All dates use Omaha time.</p>
+      <p class="note info">Each visit to a page counts once per session. Someone who reads several pages or comes back later counts again. All dates use Omaha time.</p>
     {% else %}
       <section class="paper empty">
         <svg viewBox="0 0 88 96" aria-hidden="true">

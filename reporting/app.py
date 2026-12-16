@@ -80,8 +80,9 @@ def create_app(invited, send, read, origin=ORIGIN, clock=monotonic):
 
     @app.after_request
     def privacy(response):
+        is_asset = request.endpoint in ("font", "image", "style", "css") and response.status_code < 400
         response.headers.update({
-            "Cache-Control": "private, no-store",
+            "Cache-Control": "public, max-age=86400" if is_asset else "private, no-store",
             "X-Robots-Tag": "noindex, nofollow",
             "Referrer-Policy": "same-origin",
             "Content-Security-Policy": "default-src 'self'; script-src 'none'; frame-ancestors 'none'; "

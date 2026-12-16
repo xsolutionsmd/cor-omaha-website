@@ -44,7 +44,7 @@ class Report(unittest.TestCase):
         for path in ["/", "/?period=month"]:
             response = self.get(path)
             self.assertIn(b"Work email", response.data)
-            self.assertNotIn(b"visitors", response.data)
+            self.assertNotIn(b"Pages people read", response.data)
         self.assertEqual(self.get("/api/v0/stats/total").status_code, 404)
         other = "guest@example.org"
         self.assertIn(b"Check your email", self.post("/code", email=other).data)
@@ -56,6 +56,8 @@ class Report(unittest.TestCase):
         self.assertEqual(self.post("/signin", email=STAFF, code=pin).status_code, 303)
         self.assertIn(b"No visits yet this week", self.get().data)
         self.assertIn("no-store", self.get().headers["Cache-Control"])
+        with self.get("/report.css") as css:
+            self.assertIn("max-age=", css.headers["Cache-Control"])
         cookie = self.browser.get_cookie("__Host-report", domain="reporting.coromaha.org")
         self.post("/signout")
         self.browser.set_cookie(cookie.key, cookie.value, domain=cookie.domain)
@@ -89,25 +91,35 @@ class Report(unittest.TestCase):
         self.assertEqual(result.status_code, 403)
         self.assertFalse(self.inbox)
 
-    def test_omaha_week_and_month_count_people_once_across_pages(self):
+    def test_omaha_week_and_month_count_visits_and_boundaries(self):
         with sqlite3.connect(self.db) as db:
             db.executescript("""
-              insert into hits values
-                (1,1,1,1,x'11',390,'2026-12-14 06:00:00'),
-                (2,1,2,2,x'11',390,'2026-12-14 06:00:01'),
-                (3,1,2,2,x'11',390,'2026-12-14 06:00:02'),
-                (4,1,3,3,x'22',1440,'2026-12-14 05:59:59'),
-                (5,1,2,3,x'33',1440,'2026-12-01 05:59:59');
+              insert into hit_counts values
+                (1,1,'2026-12-14 06:00:00',1),
+                (1,2,'2026-12-14 06:00:00',1),
+                (1,3,'2026-12-14 05:00:00',2),
+                (1,2,'2026-12-01 05:00:00',5);
+              insert into ref_counts values
+                (1,1,1,'2026-12-14 06:00:00',1),
+                (1,2,1,'2026-12-14 06:00:00',1),
+                (1,3,3,'2026-12-14 05:00:00',2),
+                (1,2,3,'2026-12-01 05:00:00',5);
+              insert into size_stats values
+                (1,1,'2026-12-14',390,1),
+                (1,2,'2026-12-14',390,1),
+                (1,3,'2026-12-13',1440,2),
+                (1,2,'2026-11-30',1440,5);
             """)
         db.close()
         self.enter()
         week = self.get().data
-        self.assertIn(b"One visitor opened", week)
+        self.assertIn(b"1 visit", week)
         self.assertIn(b"Google", week)
         self.assertIn(b"Phone", week)
         self.assertNotIn(b"Facebook", week)
         month = self.get("/?period=month").data
-        self.assertIn(b"1 of 2", month)
+        self.assertIn(b"<strong>4</strong> visits", month)
+        self.assertIn(b"1 visit", month)
         self.assertIn(b"Facebook", month)
         self.assertIn(b"Computer", month)
 
