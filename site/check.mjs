@@ -92,6 +92,7 @@ try {
     const call = 'href="tel:+14024557015"'
     assert(html.includes(call) && html.includes('href="mailto:cor.omaha@gmail.com"'))
     assert(html.includes('href="https://onrealm.org/ChurchtheResurr83387/-/form/give/now">Give</a>'))
+    assert(html.includes("counter.dataset.goatcounter = 'https://reporting.coromaha.org/count'"), `Missing visit counter on ${path}`)
     if (path === '/') {
       const desk = main.split('<div class="doors">')[0]
       const text = desk.replace(/<[^>]+>/g, '')
