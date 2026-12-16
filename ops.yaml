@@ -1,0 +1,11 @@
+version: 1
+build:
+  dockerfile: Dockerfile
+  context: .
+web:
+  port: 8080
+  health: /health
+release:
+  style: standard
+  owners:
+  - derek

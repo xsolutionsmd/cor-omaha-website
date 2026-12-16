@@ -6,3 +6,6 @@
 !site/**
 site/dist
 **/node_modules
+docs/
+*.md
+**/*.md

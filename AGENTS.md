@@ -52,3 +52,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 - Check: `node site/check.mjs` builds, serves the result and tests every page, old address, link and image. The container build runs it too.
 - Release: merge a pull request into `main` in Gitea. The mirror carries it to GitHub within a minute, GitHub builds the image and the server's updater picks it up; see `docs/ORACLE_DEPLOYMENT.md`.
 - On the server: `sudo systemctl start cor-omaha-update.service` applies the latest release now; `sudo cat /var/lib/cor-omaha-deploy/current.json` shows what is running.
+
+<!-- roost:guide:start -->
+Read [docs/roost/sandbox-and-production.md](docs/roost/sandbox-and-production.md) before working on this app.
+<!-- roost:guide:end -->
