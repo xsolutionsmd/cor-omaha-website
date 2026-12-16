@@ -1,0 +1,30 @@
+# Visitor counts for coromaha.org, at https://reporting.coromaha.org/ (GoatCounter).
+# Installed by hand at /opt/cor-omaha-reporting on the Oracle server; not part of
+# the site's release image. The counts live in ./data, outside the container.
+name: cor-omaha-reporting
+services:
+  goatcounter:
+    image: arp242/goatcounter:2.7.0@sha256:791df3317bf5ce379511181a4802aaf29127a318b372d4fe39ec59e1c5af44be
+    restart: unless-stopped
+    command: [serve, -automigrate, -listen, ":8080", -tls, http]
+    env_file: [.env]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    volumes:
+      - ./data:/home/goatcounter/goatcounter-data
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, --header, "Host: reporting.coromaha.org", "http://127.0.0.1:8080/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      proxy:
+        aliases: [cor-omaha-reporting]
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  proxy:
+    external: true
+    name: xsolutions-proxy

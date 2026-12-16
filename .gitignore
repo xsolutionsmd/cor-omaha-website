@@ -5,3 +5,6 @@ docs/private.md
 site/dist/
 node_modules/
 .DS_Store
+# The reporting tool's mail login and its counts, if the recipe is ever run from a checkout.
+/reporting/.env
+/reporting/data/
