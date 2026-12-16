@@ -10,6 +10,8 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 - **The repo is public, in the xsolutionsmd GitHub org,** like every other site on that server, so GitHub builds it for free. Because it is public, anything private (accounts, cards, people's personal details) goes in `docs/private.md`, which Git ignores. (Proposed, December 16, 2026)
 - **The church's own Oracle account is paused.** The sign-up stopped at the card check. Details are in `docs/private.md` (not in Git). (December 16, 2026)
 
+- **Releases follow the server's standard path.** A checked pull request merged into `main` publishes an image and a release note on GitHub; the server's own updater (`cor-omaha-update`) pulls it and checks it at https://new.coromaha.org/version.json. The updater and its image clean-up were installed December 16, 2026, with the timer enabled for the first release. (Decided by "use the same container build process", December 16, 2026)
+
 ## Domain and the WordPress plan
 
 - **The preview lives at new.coromaha.org.** Derek added that A record (129.213.141.197) on December 16, 2026. Releases are checked against it, so it stays after the switch.
@@ -21,6 +23,8 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 ## The site
 
 - **A new and improved version, not a copy.** "i want it to be new and improved version of what already exists bringing out all the best elements of it making it look and feel fancy and expensive." The church's own words stay as written; the design, structure and photography get the upgrade. (Decided, December 16, 2026)
+- **Very simple for older people.** "considering that theyre old and web something very simple easy and intuitive while keeping nice feature and adding any of your own if you see beneficial." (Decided, December 16, 2026)
+- **The design is the council's verdict in [design.md](design.md):** five plain menu items and a Give button, no drop-downs, the Sunday time, address and a Food Pantry button on the first phone screen, a new Get Help page, pantry and event times only from the church's own calendar, and "expensive" through type and space. Derek asked to build it "from a different branch" and "use full send to prod". Keep `site-v1` for comparison. The six pages keep old links working and use email for contact and newsletter requests until the church supplies a signup link. (Decided, December 16, 2026)
 - **Nobody at the church edits it; changes come through Derek.** (Proposed, December 16, 2026. The WordPress pages were last edited in May 2024.)
 
 ## How agents work here

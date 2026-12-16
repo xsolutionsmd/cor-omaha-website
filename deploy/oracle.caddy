@@ -1,0 +1,3 @@
+new.coromaha.org {
+    reverse_proxy cor-omaha:8080
+}

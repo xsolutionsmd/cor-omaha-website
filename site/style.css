@@ -1,0 +1,207 @@
+@font-face {
+  font-family: Cormorant;
+  src: url(/fonts/cormorant-500.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url(/fonts/cormorant-500-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans";
+  src: url(/fonts/source-sans-3.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --ink: #112338;
+  --wine: #921d32;
+  --ivory: #faf8f2;
+  --paper: #fffefa;
+  --rule: 1px solid #b89b65;
+  --serif: Cormorant, "Times New Roman", serif;
+  --gap: clamp(2.5rem, 5vw, 5rem);
+  scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box; min-width: 0 }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #292b30;
+  font: 400 1.25rem/1.55 "Source Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, figure { margin: 0 }
+h1, h2, h3, .brand, .features a, .pull {
+  color: var(--ink);
+  font: 500 1em/1.07 var(--serif);
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6vw, 5.5rem) }
+h2 { font-size: clamp(2.2rem, 4vw, 3.5rem) }
+h3 { font-size: clamp(1.8rem, 3vw, 2.4rem) }
+p { text-wrap: pretty }
+p + p, :is(h2,h3) + p, .actions + p { margin-top: 1rem }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  color: var(--wine);
+  text-decoration: underline 1px;
+  text-underline-offset: .18em;
+}
+a:hover, a[aria-current] { text-decoration-thickness: 3px }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; overflow: hidden }
+:focus-visible { outline: 3px solid #0861aa; outline-offset: 3px }
+.dark { background: var(--ink); color: var(--paper) }
+.dark :is(h1,h2,a) { color: inherit }
+.dark :focus-visible { outline-color: white }
+.wrap { width: min(90%, 1200px); margin-inline: auto }
+img { display: block; max-width: 100%; height: auto }
+figure, .people img { background: white; padding: clamp(5px, .8vw, 12px); border: 1px solid #d9d1bd }
+figure { width: fit-content; max-width: 100%; margin-inline: auto }
+.button {
+  justify-content: center;
+  text-align: center;
+  gap: .45rem;
+  padding: .8rem 1.5rem;
+  color: white;
+  background: var(--wine);
+  border: 2px solid var(--wine);
+  border-radius: 5px;
+  font: 650 1.25rem/1.2 "Source Sans", Arial, sans-serif;
+}
+.button:hover { background: #751126; color: white }
+.button.outline { color: var(--wine); background: var(--paper) }
+.button.outline:hover { background: #f7e7e7 }
+.button svg { flex: none; width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8 }
+.actions, article nav, .fallback { display: flex; flex-wrap: wrap; gap: .75rem }
+
+/* The same links are available through a native disclosure on phones. */
+header { background: var(--paper); border-bottom: var(--rule); position: relative }
+.masthead, .brand, .wide, footer .wrap { display: flex; align-items: center }
+.masthead { width: min(92%, 1320px); margin: auto; justify-content: space-between; padding: 1.1rem 0 }
+.brand { gap: .75rem; font-size: 1.8rem; line-height: .95; text-decoration: none }
+.brand img { width: 46px; flex: none }
+.wide { gap: clamp(1.2rem, 2.6vw, 3rem) }
+.wide a:not(.button), details a:not(.button) { color: var(--ink); font-weight: 600 }
+header a[aria-current] { text-decoration-color: var(--wine) }
+details { display: none }
+summary { cursor: pointer; min-height: 48px; padding: .45rem .75rem; border: 1px solid; border-radius: 5px; color: var(--ink); font-weight: 650 }
+details nav {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  padding: .65rem 5% 1rem;
+  background: var(--paper);
+  border-block: var(--rule);
+  box-shadow: 0 12px 20px #11233820;
+  z-index: 1;
+}
+details a { display: flex; padding: .55rem 0; border-bottom: 1px solid #e3dccf }
+details .button { margin-block: .6rem }
+footer .wrap { flex-wrap: wrap; justify-content: space-between; gap: 2rem; padding-block: var(--gap) }
+footer img:not(.brand img) { width: 156px }
+address { font-style: normal }
+
+/* Home */
+.welcome { display: grid; grid-template-columns: 1fr 46%; gap: 6%; align-items: center; padding-block: var(--gap) }
+.label { color: var(--wine); font-weight: 650; letter-spacing: .09em; text-transform: uppercase; font-size: 1.125rem }
+.desk h1 { margin-block: 1.25rem 2rem; font-size: clamp(2.6rem, 4.9vw, 4.25rem); line-height: 1.02 }
+.desk i { color: var(--wine) }
+.sunday { border-top: var(--rule); padding-top: 1.5rem; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.2; color: var(--ink) }
+.sunday strong { white-space: nowrap }
+.address { color: var(--ink); font-size: 1.375rem }
+.desk .actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.4rem }
+.desk .outline { grid-column: 1/-1 }
+.confirm { font-weight: 600; margin-top: .4rem }
+.desk .confirm { text-wrap: balance; font-size: 1.125rem }
+.affirmation { display: flex; align-items: center; gap: 1.3rem; margin: 1.35rem auto 0; line-height: 1.35 }
+.affirmation img { width: 65px; flex: none }
+.affirmation strong { display: block; color: var(--ink) }
+.help { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 2.5rem }
+.help p { margin-top: .65rem }
+.help .button { border-color: var(--paper); max-width: min(100%, 24rem) }
+.story { max-width: 740px; text-align: center; padding-block: var(--gap) }
+.story a { margin-top: .6rem; font-weight: 650 }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem }
+.features a { display: block; font-size: clamp(1.7rem, 2.5vw, 2.25rem); text-align: center }
+.features figure { margin-bottom: 1.2rem }
+.giving { display: grid; grid-template-columns: 3fr 2fr; padding-block: var(--gap); margin-top: var(--gap); border-top: var(--rule); gap: 7% }
+.giving section + section { border-left: var(--rule); padding-left: 15% }
+.giving .button, article > .button, #newsletter .button { margin-top: 1.35rem }
+#newsletter a + a { display: flex; width: fit-content; margin-top: .35rem }
+
+/* Interior pages */
+.page-title { padding-block: clamp(1.75rem, 4vw, 3.75rem); border-bottom: var(--rule) }
+.reading { width: min(90%, 780px); margin-inline: auto }
+article { padding-block: 2rem var(--gap) }
+article nav { gap: 0 1.65rem; border-bottom: var(--rule); padding-bottom: 1.2rem; margin-bottom: 2rem; font-weight: 600 }
+article > h2:not(:first-child), article > #newsletter { margin-top: var(--gap); padding-top: 2rem; border-top: var(--rule) }
+article nav + h2:not(:first-child), article .actions + p + h2:not(:first-child) { margin-top: 2rem; padding-top: 0; border: none }
+article h3 { margin-top: 2rem }
+article figure { margin-block: 1.8rem }
+.pull { font-style: italic; font-size: 2rem; color: var(--wine) }
+.lead { font-size: 1.4rem; font-weight: 600 }
+.people { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.5rem; text-align: center }
+.people img { width: min(100%, 190px); aspect-ratio: 1; object-fit: cover; object-position: 50% 28%; margin: auto; padding: 6px }
+.people h3 { font-size: 1.7rem; margin-top: 1rem }
+.people p { margin-top: .5rem; line-height: 1.35 }
+.contact { display: grid; grid-template-columns: 2fr 3fr; gap: 1.25rem; margin-block: 1.5rem }
+.contact a { display: flex; width: fit-content }
+.contact .button { margin-top: .7rem }
+iframe { display: block; width: 100%; border: 0 }
+.calendar { display: grid; margin-top: 1.5rem; background: white; border: 1px solid #d9d1bd }
+.calendar > * { grid-area: 1/1 }
+.calendar p { padding: 1rem; text-align: center }
+.calendar iframe { position: relative }
+.fallback { gap: 0 1rem; justify-content: space-between; margin-top: .5rem; font-weight: 600 }
+
+@media (max-width: 68rem) {
+  .wide { display: none }
+  details { display: block }
+  .masthead { padding: .75rem 0 }
+  .desk .button { padding-inline: .45rem }
+  .welcome { gap: 4% }
+  .features { gap: 1.2rem }
+  footer .wrap { display: grid; grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 52rem) {
+  .welcome, .giving, .contact, .features, footer .wrap { grid-template-columns: 100%; gap: 2rem }
+  .welcome { max-width: 580px; padding-top: 2rem }
+  .desk { text-align: center }
+  .desk h1 { font-size: clamp(2.25rem, 9.8vw, 3.25rem); margin-block: .8rem 1.4rem }
+  .sunday { padding-top: 1.15rem }
+  .address { font-size: 1.25rem }
+  .desk .actions { margin-top: .85rem; gap: .65rem }
+  .help { flex-direction: column; align-items: start; gap: 1.5rem }
+  .features { max-width: 520px }
+  .giving section + section { border-left: 0; border-top: var(--rule); padding: 2rem 0 0 }
+  .people { grid-template-columns: 1fr 1fr; gap: 2rem 1rem }
+}
+@media (max-width: 32rem) {
+  .brand { font-size: 1.5rem; gap: .5rem }
+  .brand img { width: 38px }
+  .masthead { padding-block: .65rem }
+  .label { letter-spacing: .05em }
+  .desk .button { font-size: 1.125rem }
+  .affirmation { gap: 1rem }
+  article { padding-top: 1rem }
+  article nav { gap: 0 1.2rem; margin-bottom: 1.5rem; padding-bottom: .75rem }
+  .calendar { margin-inline: -5vw; border-inline: 0 }
+  .fallback { display: block; text-wrap: balance }
+}
+@media (max-width: 22rem) {
+  .desk .actions, .people { grid-template-columns: 100% }
+  .brand { font-size: 1.25rem }
+  .brand img { width: 30px }
+  .sunday strong { white-space: normal }
+  .affirmation, .masthead { flex-wrap: wrap }
+  .button { padding-inline: .5rem }
+}

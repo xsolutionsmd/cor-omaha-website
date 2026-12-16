@@ -1,0 +1,21 @@
+name: cor-omaha
+services:
+  web:
+    image: ${APP_IMAGE:?Set the approved immutable application image}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp, /data, /config]
+    security_opt: [no-new-privileges:true]
+    environment:
+      APP_ENVIRONMENT: production
+    networks:
+      proxy:
+        aliases: [cor-omaha]
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  proxy:
+    external: true
+    name: xsolutions-proxy
