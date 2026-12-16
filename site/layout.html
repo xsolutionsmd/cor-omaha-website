@@ -60,10 +60,14 @@
             <path d="M3 5h18M3 12h18M3 19h18"/>
             <path d="m5 5 14 14M19 5 5 19"/>
           </svg>
-          Menu
+          <span class="menu-open">Menu</span><span class="menu-close">Close</span>
         </summary>
         <nav aria-label="Main">{{navigation}}
           <a class="button outline" href="tel:+14024557015">Call the church</a>
+          <div class="menu-info">
+            <strong>Sunday worship 10:30 a.m.</strong>
+            <a href="{{directions}}">3004 Belvedere Blvd., Omaha, NE 68111</a>
+          </div>
         </nav>
       </details>
     </div>
@@ -84,6 +88,9 @@
         if (!menu.contains(target)) menu.open = false
       })
     }
+    matchMedia('(min-width: 68rem)').addEventListener('change', event => {
+      if (event.matches) menu.open = false
+    })
   </script>
   <main id="main" tabindex="-1">
     {{content}}
