@@ -1,0 +1,16 @@
+version: 1
+database: none
+web:
+  port: 8080
+  health: /health
+release:
+  style: careful
+  owners:
+    - derek
+  copy_production: false
+sandbox:
+  internet: false
+dev:
+  enabled: true
+  branch: dev
+  deploy: deploy
