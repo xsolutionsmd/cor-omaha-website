@@ -56,15 +56,16 @@ The three old post addresses redirect to Events and their content is dropped.
 
 ## Look
 
-- **Palette:** warm ivory pages, charcoal text, navy bands, the logo's red for buttons, gold only as thin rules.
-- **Type:** self-hosted serif headings and 20px body.
+- Warm ivory pages, paper cards, sand utility bars, charcoal text, navy bands and blue underlined links. Gold rules and card edges.
+- Wine primary buttons (inverted on navy), navy outlines for secondary actions. No button underlines.
+- Self-hosted Cormorant for large headings, Source Sans 3 for subheadings and 20px body.
 - **Photos:** real ones only, framed with a mat, never wider than their true pixel width. All nine portraits share one size, 190px at most.
 - **"Expensive" means** space, alignment, one accent colour and nothing moving.
 - **Forbidden:** text over photos, carousels, animation, stock photos, upscaling, gold or pale text on light backgrounds, unlabelled icons, pop-ups.
 
 ## Rules every page meets
 
-Nothing under 18px. Contrast 4.5:1 or better. Tap targets 48px tall. Links underlined. No hover-only anything. Phone numbers tap to call and addresses tap to map. No sideways scroll at 200% zoom on a 320px screen. Visible focus ring. Same header and footer everywhere. Works with scripts off.
+Nothing under 18px. Contrast 4.5:1 or better. Tap targets 48px tall. Text links underlined. No hover-only anything. Phone numbers tap to call and addresses tap to map. No sideways scroll at 200% zoom on a 320px screen. Visible focus ring. Same header and footer everywhere. Works with scripts off.
 
 ## Added and dropped
 
