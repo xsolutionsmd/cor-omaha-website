@@ -137,19 +137,85 @@ summary {
   border-radius: 4px;
   background: var(--paper);
 }
-summary::-webkit-details-marker, details:not([open]) path + path, details[open] path:first-child { display: none }
-details nav {
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
-  padding: 12px var(--gutter) var(--s3);
-  background: var(--paper);
-  box-shadow: 0 16px 32px rgba(17,35,56,.14);
-  z-index: 1;
+summary::-webkit-details-marker,
+details:not([open]) path + path,
+details[open] path:first-child,
+details:not([open]) .menu-close,
+details[open] .menu-open { display: none }
+@media (max-width: 67.99rem) {
+  html:has(header details[open]), body:has(header details[open]) { overflow: hidden }
+  body:has(header details[open]) > :is(.skip, main, footer) { visibility: hidden }
+  header:has(details[open]) {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: var(--ivory);
+    border-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  header:has(details[open]) .masthead {
+    position: relative;
+    background: var(--paper);
+  }
+  details[open] summary { background: var(--surface) }
+  details nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: calc(100dvh - 100%);
+    min-height: 12rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    padding: var(--s3) var(--gutter) calc(var(--s3) + env(safe-area-inset-bottom));
+    border-top: var(--rule);
+    background: var(--ivory);
+  }
 }
-details a { display: flex }
-details a:not(.button) { min-height: 52px; border-bottom: var(--line) }
-details .button { margin-top: 12px }
+details nav > a:not(.button) {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 56px;
+  padding: 12px var(--s2);
+  font-size: var(--t-lead);
+  background: var(--paper);
+  border: var(--line);
+  border-bottom: 0;
+}
+details nav > a:not(.button):first-child { border-radius: 8px 8px 0 0 }
+details nav > a:not(.button):has(+ .button) { border-bottom: var(--line); border-radius: 0 0 8px 8px }
+details nav > a:not(.button)::after { content: "›"; color: var(--muted); font-size: 1.5rem; font-weight: 400; line-height: 1 }
+details nav > a:not(.button):hover { background: var(--surface) }
+details nav > a[aria-current] {
+  background: var(--surface);
+  color: var(--wine);
+  box-shadow: inset 4px 0 0 var(--wine);
+  text-decoration: none;
+}
+details nav > a[aria-current]::after { color: var(--wine) }
+details .button { display: flex; min-height: 52px; margin-top: 12px }
+details nav > a:not(.button) + .button { margin-top: var(--s3) }
+details nav > .button:last-of-type { margin-bottom: var(--s3) }
+.menu-info {
+  margin-top: auto;
+  padding-top: var(--s2);
+  border-top: var(--line);
+  font-size: var(--t-ui);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.menu-info strong { color: var(--ink); font-weight: 650 }
+header details .menu-info a {
+  display: inline-flex;
+  color: var(--link);
+  text-decoration: underline 1.5px;
+  font-weight: 400;
+}
 footer { border-top: var(--rule) }
 footer .wrap { flex-wrap: wrap; justify-content: space-between; gap: var(--s3); padding-block: var(--section) }
 footer .brand img { box-sizing: content-box; padding: 6px; border-radius: 4px; background: var(--paper) }
