@@ -103,5 +103,15 @@
       <img src="/images/rainbow-banner.webp" width="314" height="161" alt="The Episcopal Church welcomes you, rainbow banner" loading="lazy">
     </div>
   </footer>
+  <script>
+    // Visit counts for staff at reporting.coromaha.org: no cookies, and only on the public address.
+    if (location.hostname === 'coromaha.org') {
+      const counter = document.createElement('script')
+      counter.async = true
+      counter.src = 'https://reporting.coromaha.org/count.js'
+      counter.dataset.goatcounter = 'https://reporting.coromaha.org/count'
+      document.head.append(counter)
+    }
+  </script>
 </body>
 </html>

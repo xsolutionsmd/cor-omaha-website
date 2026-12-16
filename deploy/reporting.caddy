@@ -1,0 +1,4 @@
+# cor-omaha-website: visitor counts for staff (GoatCounter, reporting/compose.yaml).
+reporting.coromaha.org {
+    reverse_proxy cor-omaha-reporting:8080
+}
