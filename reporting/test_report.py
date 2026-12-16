@@ -107,21 +107,24 @@ class Report(unittest.TestCase):
               insert into size_stats values
                 (1,1,'2026-12-14',390,1),
                 (1,2,'2026-12-14',390,1),
-                (1,3,'2026-12-13',1440,2),
-                (1,2,'2026-11-30',1440,5);
+                (1,3,'2026-12-14',1440,2),
+                (1,2,'2026-12-01',1440,5);
             """)
         db.close()
         self.enter()
         week = self.get().data
+        self.assertIn(b"<strong>2</strong> visits", week)
         self.assertIn(b"1 visit", week)
         self.assertIn(b"Google", week)
         self.assertIn(b"Phone", week)
+        self.assertIn(b"50%", week)
         self.assertNotIn(b"Facebook", week)
         month = self.get("/?period=month").data
         self.assertIn(b"<strong>4</strong> visits", month)
         self.assertIn(b"1 visit", month)
         self.assertIn(b"Facebook", month)
         self.assertIn(b"Computer", month)
+        self.assertIn(b"78%", month)
 
     def test_missing_counts_are_not_reported_as_zero(self):
         self.enter()

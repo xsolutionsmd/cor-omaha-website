@@ -83,10 +83,13 @@ def report(database, now=None):
             if start != today:
                 dates += " to " + today.strftime("%b %-d" if start.month != today.month else "%-d")
             total = sum(pages.values())
+            device_total = sum(devices.values())
+            device_shares = ([(name, max(1, round(count * 100 / device_total)))
+                              for name, count in devices.most_common()] if device_total else [])
             periods[period] = dict(dates=dates, total=total, help=pages["Get Help"],
                                    pages=pages.most_common(),
                                    sources=sources.most_common(), source_total=sum(sources.values()) or total,
-                                   devices=devices.most_common(), device_total=sum(devices.values()) or total)
+                                   devices=device_shares)
     return dict(periods=periods, date=now.strftime("%A, %B %-d, %Y"))
 
 

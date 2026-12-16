@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% macro rows(items, maximum) %}
+{% macro rows(items, maximum, unit='') %}
 <ul>
   {% for name, count in items %}
     <li {% if name == 'Get Help' %}class="highlight"{% endif %}>
-      <span>{{ name }}</span><strong>{{ "{:,}".format(count) }}</strong>
+      <span>{{ name }}</span><strong>{{ "{:,}".format(count) }}{{ unit }}</strong>
       <progress value="{{ count }}" max="{{ maximum }}" aria-hidden="true"></progress>
     </li>
   {% endfor %}
@@ -45,8 +45,8 @@
         </section>
         <section class="paper">
           <h2>Devices they used</h2>
-          <p class="note">Estimated from screen size.</p>
-          {{ rows(selected.devices, selected.device_total) }}
+          <p class="note">Share of visits, estimated from screen size.</p>
+          {{ rows(selected.devices, 100, '%') }}
         </section>
       </div>
       <p class="note info">Each visit to a page counts once per session. Someone who reads several pages or comes back later counts again. All dates use Omaha time.</p>
