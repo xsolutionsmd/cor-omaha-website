@@ -121,6 +121,7 @@ address { font-style: normal }
 .desk .actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.4rem }
 .desk .outline { grid-column: 1/-1 }
 .confirm { font-weight: 600; margin-top: .4rem }
+.desk .confirm { text-wrap: balance; font-size: 1.125rem }
 .affirmation { display: flex; align-items: center; gap: 1.3rem; margin: 1.35rem auto 0; line-height: 1.35 }
 .affirmation img { width: 65px; flex: none }
 .affirmation strong { display: block; color: var(--ink) }
