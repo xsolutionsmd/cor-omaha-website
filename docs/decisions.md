@@ -9,10 +9,8 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 - **The site uses the church's own address.** "the website needs to use its own url." coromaha.org, never an xsolutions address, except for the preview. (Decided, December 16, 2026)
 - **The repo is public, in the xsolutionsmd GitHub org,** like every other site on that server, so GitHub builds it for free. Because it is public, anything private (accounts, cards, people's personal details) goes in `docs/private.md`, which Git ignores. (Proposed, December 16, 2026)
 - **Gitea is the main copy of the code and GitHub is its mirror, as on every site on that server.** "force everything to use roosts ways. so github should be the mirror". The mirror was switched on December 16, 2026 at his word ("switch GitHub mirror on"). (Decided, December 16, 2026)
-- **This site moves to Roost's standard with the rest of the server:** production, sandbox and dev, and "2 persistant branches main and dev", with no per-person branches or preview copies. Roost is not installed there yet, so releases still go through GitHub's build and the server's updater. (Decided, December 16, 2026)
+- **This site runs on Roost with the rest of the server:** production, sandbox and dev, and "2 persistant branches main and dev", with no per-person branches or preview copies. Roost builds from Gitea (`xsolutionsmd/coromaha`), rehearses on `coromaha-sandbox.xsolutionsmd.com`, and releases to `coromaha.org` and `new.coromaha.org` after Derek's PIN approval. The old GitHub release job and `cor-omaha-update` timer were retired on December 16, 2026. (Decided, December 16, 2026)
 - **The church's own Oracle account is paused.** The sign-up stopped at the card check. Details are in `docs/private.md` (not in Git). (December 16, 2026)
-
-- **Releases follow the server's standard path.** A checked pull request merged into `main` publishes an image and a release note on GitHub; the server's own updater (`cor-omaha-update`) pulls it and checks it at https://new.coromaha.org/version.json. The updater and its image clean-up were installed December 16, 2026, with the timer enabled for the first release. (Decided by "use the same container build process", December 16, 2026)
 
 ## Domain and the WordPress plan
 
