@@ -1,0 +1,29 @@
+# Decisions
+
+Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and he has not said yes. Latest wins: when a decision changes, replace the entry.
+
+## Hosting
+
+- **Build it on Derek's existing Oracle server.** "ohhh okay then do that." It has room (2 CPUs, 12 GB, about 8 GB free), costs nothing extra, and the site can move to the church's own account later. (Decided, December 16, 2026)
+- **Same build process as the other sites on that server.** "use the same container build process we use to build websites on that server to keep data seperate from application via volumes, using caddy as reverse proxy, etc." Anything that ever saves data goes in a volume outside the container. (Decided, December 16, 2026)
+- **The site uses the church's own address.** "the website needs to use its own url." coromaha.org, never an xsolutions address, except for the preview. (Decided, December 16, 2026)
+- **The repo is public, in the xsolutionsmd GitHub org,** like every other site on that server, so GitHub builds it for free. Because it is public, anything private (accounts, cards, people's personal details) goes in `docs/private.md`, which Git ignores. (Proposed, December 16, 2026)
+- **The church's own Oracle account is paused.** The sign-up stopped at the card check. Details are in `docs/private.md` (not in Git). (December 16, 2026)
+
+## Domain and the WordPress plan
+
+- **The preview lives at new.coromaha.org.** Derek added that A record (129.213.141.197) on December 16, 2026. Releases are checked against it, so it stays after the switch.
+- **coromaha.org already points at the server.** Derek saved the A record (name blank, 129.213.141.197) on December 16, 2026, before the new site existed. The domain stays registered at WordPress.com ($12 a year, renews June 28, 2027); `www` follows the root.
+- **Until the new site is released, the server bridges coromaha.org to WordPress.** The shared Caddy passes coromaha.org through to WordPress.com's servers (192.0.78.250 and .146) so visitors still see the old site. Replace that block with the new site's route when it is released, and never leave it in place past the WordPress plan's end. (December 16, 2026)
+- **Never touch the mail records.** Five Google MX records, the SPF record, DMARC and the Google site verification record stay exactly as they are.
+- **Do not cancel the WordPress Business plan until the new site is live on coromaha.org.** It is paid through October 16, 2027 ($300), so that date is the deadline, not a reason to rush.
+
+## The site
+
+- **A new and improved version, not a copy.** "i want it to be new and improved version of what already exists bringing out all the best elements of it making it look and feel fancy and expensive." The church's own words stay as written; the design, structure and photography get the upgrade. (Decided, December 16, 2026)
+- **Nobody at the church edits it; changes come through Derek.** (Proposed, December 16, 2026. The WordPress pages were last edited in May 2024.)
+
+## How agents work here
+
+- **GPT 6.3 builds the site.** "use gpt 6.3 to build the site." (Decided, December 16, 2026)
+- **Browser work only in the `derek` browser.** "i told you to stop using that only to use the one that looks human." (Decided, December 16, 2026)

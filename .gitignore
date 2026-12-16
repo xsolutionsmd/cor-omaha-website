@@ -1,0 +1,7 @@
+# Private notes: accounts and people. Never commit (the repo is public).
+docs/private.md
+
+# Build output and tooling
+site/dist/
+node_modules/
+.DS_Store
