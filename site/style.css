@@ -144,6 +144,7 @@ details:not([open]) .menu-close,
 details[open] .menu-open { display: none }
 @media (max-width: 67.99rem) {
   html:has(header details[open]), body:has(header details[open]) { overflow: hidden }
+  body:has(header details[open]) > :is(.skip, main, footer) { visibility: hidden }
   header:has(details[open]) {
     position: fixed;
     inset: 0;
@@ -162,7 +163,10 @@ details[open] .menu-open { display: none }
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    min-height: calc(100dvh - 100%);
+    height: calc(100dvh - 100%);
+    min-height: 12rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     padding: var(--s3) var(--gutter) calc(var(--s3) + env(safe-area-inset-bottom));
