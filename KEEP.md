@@ -2,13 +2,13 @@
 
 ## What people do
 
-- Open the home page and see who the church is, when Sunday worship is and where it is [`node site/check.mjs`]
-- Reach every page the WordPress site had, at the same address it had there [`node site/check.mjs`]
-- Give online (the Donate button goes to the church's Realm page) [`node site/check.mjs`]
-- Watch Sunday worship (link to the church's YouTube streams) [`node site/check.mjs`]
-- See upcoming events (the church's Google Calendar) [`node site/check.mjs`]
-- Ask to join the weekly email and send the church a message (email links for now; the old Constant Contact form needs the church's account) [`node site/check.mjs`]
-- Find the address, phone number, email and a map [`node site/check.mjs`]
+- See the welcome, Sunday time, map link, Directions, Watch Online and Food Pantry and Help on the first phone screen [`node site/check.mjs` and Chromium at 390 by 660]
+- Reach all six pages and follow old bookmarks to the right sections, with retired posts going to Events [`node site/check.mjs`]
+- Give through Realm and watch Sunday worship on YouTube [`node site/check.mjs`]
+- Find pantry dates on Get Help, see upcoming Events and tap to call if the calendar fails or before traveling [`node site/check.mjs` and check both lists at 390px]
+- Request weekly email on Home or Get Involved and reach the parish by phone or email [`node site/check.mjs`]
+- Find the map, address and directions under Visit and Worship, and all nine leaders under About [`node site/check.mjs`]
+- Open Menu by keyboard or with scripts off and read every page without horizontal scrolling [Chromium with Tab and Enter, then a 320px screen at 200% zoom]
 
 ## Never cut without asking
 

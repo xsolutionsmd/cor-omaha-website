@@ -8,7 +8,7 @@
   <link rel="canonical" href="{{url}}">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
-  <meta property="og:type" content="{{type}}">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="{{url}}">
   <meta property="og:image" content="https://coromaha.org/images/red-doors.jpg">
   <meta property="og:image:alt" content="The red doors of Church of the Resurrection, Omaha">
@@ -16,6 +16,34 @@
   <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Church",
+      "name": "Church of the Resurrection Episcopal Church",
+      "url": "https://coromaha.org/",
+      "telephone": "+14024557015",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3004 Belvedere Blvd.",
+        "addressLocality": "Omaha",
+        "addressRegion": "NE",
+        "postalCode": "68111",
+        "addressCountry": "US"
+      },
+      "event": {
+        "@type": "Event",
+        "name": "Sunday worship",
+        "eventSchedule": {
+          "@type": "Schedule",
+          "repeatFrequency": "P1W",
+          "byDay": "https://schema.org/Sunday",
+          "startTime": "10:30:00",
+          "scheduleTimezone": "America/Chicago"
+        }
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,45 +53,36 @@
         <img src="/images/resurrection.png" width="150" height="208" alt="">
         <span>Church <i>of the</i><br>Resurrection</span>
       </a>
-      <button hidden type="button" aria-controls="menu" aria-expanded="false">Menu</button>
-      <nav id="menu" aria-label="Main">{{navigation}}</nav>
-      <a class="button donate" href="{{donate}}">Donate</a>
+      <nav class="wide" aria-label="Main">{{navigation}}</nav>
+      <details>
+        <summary>Menu</summary>
+        <nav aria-label="Main">{{navigation}}
+          <a href="tel:+14024557015">Call the church</a>
+        </nav>
+      </details>
     </div>
   </header>
   <script>
-    const toggle = document.querySelector('header button')
-    const menu = document.querySelector('#menu')
-    toggle.hidden = false
-    function closeMenu() {
-      toggle.setAttribute('aria-expanded', 'false')
-      menu.querySelectorAll('details[open]').forEach(item => item.open = false)
-    }
-    toggle.onclick = () => {
-      if (toggle.getAttribute('aria-expanded') === 'true') closeMenu()
-      else toggle.setAttribute('aria-expanded', 'true')
-    }
+    const menu = document.querySelector('header details')
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return
-      const active = menu.querySelector('details[open]')
-      if (active) {
-        active.open = false
-        active.querySelector('summary').focus()
-      } else if (toggle.getAttribute('aria-expanded') === 'true') {
-        closeMenu()
-        toggle.focus()
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false
+        menu.querySelector('summary').focus()
       }
+    })
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false
     })
     for (const event of ['click', 'focusin']) {
       document.addEventListener(event, ({ target }) => {
-        if (!menu.contains(target) && target !== toggle) closeMenu()
-        else if (!target.closest('details')) menu.querySelector('details[open]')?.removeAttribute('open')
+        if (!menu.contains(target)) menu.open = false
       })
     }
   </script>
   <main id="main" tabindex="-1">
     {{content}}
   </main>
-  <footer>
+  <footer class="dark">
     <div class="wrap">
       <a class="brand" href="/">
         <img src="/images/resurrection.png" width="150" height="208" alt="">
@@ -74,7 +93,7 @@
         <a href="tel:+14024557015">(402) 455-7015</a><br>
         <a href="mailto:cor.omaha@gmail.com">cor.omaha@gmail.com</a>
       </address>
-      <div><a href="/contact/newsletter-signup/">Newsletter Signup</a><br><a href="{{donate}}">Donate</a></div>
+      <div><a href="/worship/#contact">Contact</a><br><a href="/get-involved/#newsletter">Weekly email</a><br><a href="{{donate}}">Give</a></div>
       <img src="/images/rainbow-banner.webp" width="314" height="161" alt="The Episcopal Church welcomes you, rainbow banner" loading="lazy">
     </div>
   </footer>

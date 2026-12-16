@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 
-const pages = [
+const oldPages = [
   '/', '/get-involved/', '/contact/', '/contact/newsletter-signup/',
   '/about-us/', '/about-us/our-story/', '/about-us/leadership/', '/about-us/cor-news/', '/about-us/calendar-of-events/',
   '/worship/', '/worship/worship-services/', '/worship/the-resurrection-choir/',
@@ -17,8 +17,16 @@ const posts = [
   '/2023/11/01/black-history-month-at-cor/'
 ]
 
+const pages = ['/', '/worship/', '/get-help/', '/get-involved/', '/events/', '/about-us/']
+const nginx = readFileSync('../runtime/nginx.conf', 'utf8')
+const redirects = new Map()
+for (const [, path, target] of nginx.matchAll(/location ~ \^(\/[-\w/]+)\?\$ \{ return 301 "([^"]+)"; \}/g)) {
+  redirects.set(path, target)
+}
+
 const server = createServer((req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname
+  if (redirects.has(path)) return res.writeHead(301, { Location: redirects.get(path) }).end()
   const file = 'dist' + path + (path.endsWith('/') ? 'index.html' : '')
   if (statSync(file, { throwIfNoEntry: false })?.isFile()) res.end(readFileSync(file))
   else res.writeHead(404).end(readFileSync('dist/404.html'))
@@ -28,7 +36,7 @@ const origin = 'http://127.0.0.1:' + server.address().port
 const fetched = new Map()
 async function get(path, from = '', status = 200) {
   if (!fetched.has(path)) {
-    const res = await fetch(origin + path)
+    const res = await fetch(origin + path, { redirect: 'manual' })
     assert.equal(res.status, status, `${path} from ${from} returned ${res.status}, expected ${status}`)
     const data = Buffer.from(await res.arrayBuffer())
     assert(data.length, `Empty file at ${path}`)
@@ -43,11 +51,21 @@ try {
   assert(String(await get('/robots.txt')).includes('https://coromaha.org/sitemap.xml'))
   for (const [, font] of css.matchAll(/url\(([^)]+)\)/g)) await get(font, 'style.css')
   const missing = '/not-a-page/'
-  const paths = [...pages, ...posts]
-  for (const path of [...paths, missing]) {
+  for (const path of [...oldPages, ...posts]) {
+    if (pages.includes(path)) continue
+    const res = await fetch(origin + path, { redirect: 'manual' })
+    assert.equal(res.status, 301, `Missing permanent redirect for ${path}`)
+    const target = new URL(res.headers.get('location'), origin)
+    assert.equal(target.origin, origin)
+    assert(pages.includes(target.pathname))
+    const html = String(await get(target.pathname, path))
+    if (posts.includes(path)) assert.equal(target.pathname, '/events/')
+    else assert(target.hash && html.includes(`id="${target.hash.slice(1)}"`), `Missing section for ${path}`)
+  }
+  for (const path of [...pages, missing]) {
     const html = String(await get(path, '', path === missing ? 404 : 200))
-    assert(!/i0\.wp\.com|wp-content|wordpress\.com|wpcomstaging|{{/i.test(html), `Leftover markup on ${path}`)
-    assert(html.includes('<h1>'), `Missing heading on ${path}`)
+    assert(!/\bwp\.com|wp-content|wordpress\.|wpcomstaging|hayoo\.com|potlock|{{/i.test(html), `Leftover markup on ${path}`)
+    assert(/<h1\b/.test(html), `Missing heading on ${path}`)
     const main = html.match(/<main[^>]*>([\s\S]+?)<\/main>/)?.[1]
     assert(main && main.replace(/<[^>]+>/g, '').trim(), `Missing content on ${path}`)
     if (path === missing) assert(main.includes('Page not found'))
@@ -58,7 +76,7 @@ try {
     for (const [, attr, value] of html.matchAll(/\b(href|src|srcset)="([^"]+)"/g)) {
       const url = new URL(value, 'https://coromaha.org' + path)
       if (url.host !== 'coromaha.org') {
-        assert(attr === 'href' || url.hostname === 'calendar.google.com', `External asset on ${path}: ${value}`)
+        assert(attr === 'href' || ['calendar.google.com', 'www.google.com'].includes(url.hostname), `External asset on ${path}: ${value}`)
         continue
       }
       const data = await get(url.pathname, path)
@@ -67,20 +85,38 @@ try {
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
       assert(['src="/images/', 'width="', 'height="', 'alt="'].every(s => img.includes(s)), `Invalid image on ${path}: ${img}`)
     }
+    const call = 'href="tel:+14024557015"'
+    assert(html.includes(call) && html.includes('href="mailto:cor.omaha@gmail.com"'))
+    assert(html.includes('href="https://onrealm.org/ChurchtheResurr83387/-/form/give/now">Give</a>'))
     if (path === '/') {
-      for (const text of ['10:30 a.m.', '3004 Belvedere Blvd.', 'https://onrealm.org/ChurchtheResurr83387/-/form/give/now',
-        'https://www.youtube.com/@churchoftheresurrectionepi9446/streams']) assert(main.includes(text), `Missing on home page: ${text}`)
+      const desk = main.split('<div class="doors">')[0]
+      const text = desk.replace(/<[^>]+>/g, '')
+      for (const fact of ['We are a culturally diverse family united in God’s Love!', 'Sunday worship 10:30 a.m.',
+        '3004 Belvedere Blvd., Omaha, NE 68111']) assert(text.includes(fact), `Missing on home page: ${fact}`)
+      for (const [href, label] of [['https://www.google.com/maps/dir/', 'Directions'],
+        ['https://www.youtube.com/@churchoftheresurrectionepi9446/streams', 'Watch Online'], ['/get-help/', 'Food Pantry and Help']]) {
+        assert([...desk.matchAll(/<a class="button[^"]*" href="([^"]+)">([\s\S]*?)<\/a>/g)]
+          .some(([, url, body]) => url.startsWith(href) && body.endsWith(label)), `Missing button: ${label}`)
+      }
     }
-    if (path === '/' || path === '/about-us/calendar-of-events/') {
-      assert.match(main, /<iframe[^>]+src="https:\/\/calendar\.google\.com\/calendar\/embed\?src=cor\.omaha%40gmail\.com&amp;ctz=America%2FChicago"/)
+    if (path === '/get-help/') {
+      assert(main.includes(call + '>Call to confirm before you travel.</a>'))
+      assert(main.includes('Walk-in Pantry') && main.includes('Drive-Up Food Pantry'))
     }
-    if (path.startsWith('/contact/')) {
-      assert(main.includes('href="mailto:cor.omaha@gmail.com?subject=Please%20add%20me%20to%20Weekly%20Announcements"'), `Missing signup on ${path}`)
-      if (path === '/contact/') assert(main.includes('href="mailto:cor.omaha@gmail.com"') && main.includes('href="tel:+14024557015"'))
+    const calendars = main.match(/<iframe[^>]+calendar\.google\.com[^>]+>/g) ?? []
+    assert.equal(calendars.length, Number(['/events/', '/get-help/'].includes(path)))
+    for (const frame of calendars) {
+      assert(frame.includes('loading="lazy"') && frame.includes('src="https://calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&amp;ctz=America%2FChicago&amp;mode=AGENDA'))
+      const [before, after] = main.split(frame)
+      const fallback = 'Calendar not showing? Call (402) 455-7015'
+      assert(before.includes(fallback) && after.includes(call + '>' + fallback) && after.includes('Open the calendar</a>'))
     }
+    if (path === '/worship/') assert(main.includes('src="https://www.google.com/maps?') && main.includes('>Directions</a>'))
+    if (path === '/about-us/') assert.equal(main.match(/<div class="people">([\s\S]+?)<\/div>/)[1].match(/<img /g).length, 9)
+    if (path === '/' || path === '/get-involved/') assert(main.includes('href="mailto:cor.omaha@gmail.com?subject=Please%20add%20me%20to%20Weekly%20Announcements&amp;body='))
   }
-  console.log(`OK  ${pages.length} pages, ${posts.length} posts, custom 404, internal links and images`)
-  console.log('OK  Realm, YouTube, Google Calendar, church email and newsletter requests by email')
+  console.log(`OK  ${pages.length} pages, ${oldPages.length + posts.length} old addresses, custom 404, internal links and images`)
+  console.log('OK  Realm, YouTube, Google Calendar and phone fallback, map, newsletter by email')
 } finally {
   server.close()
 }

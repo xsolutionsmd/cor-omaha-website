@@ -1,6 +1,7 @@
 FROM --platform=$BUILDPLATFORM node:24-alpine AS test
 WORKDIR /workspace
 COPY site/ ./
+COPY runtime/nginx.conf /runtime/nginx.conf
 RUN node check.mjs
 ARG APP_REVISION=unknown
 ARG REVISION=${APP_REVISION}

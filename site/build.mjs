@@ -7,15 +7,22 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const read = name => readFileSync(name, 'utf8').trim()
 const base = 'https://coromaha.org'
 const layout = read('layout.html')
+const calendar = 'https://calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&amp;ctz=America%2FChicago&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0'
+const fallback = 'Calendar not showing? Call (402) 455-7015'
 const shared = {
   donate: 'https://onrealm.org/ChurchtheResurr83387/-/form/give/now',
   youtube: 'https://www.youtube.com/@churchoftheresurrectionepi9446/streams',
   directions: 'https://www.google.com/maps/dir/?api=1&amp;destination=3004+Belvedere+Blvd+Omaha+NE+68111',
   newsletter: read('newsletter.html'),
+  confirm: '<a class="confirm" href="tel:+14024557015">Call to confirm before you travel.</a>',
   calendar: `<div class="calendar">
-    <iframe title="Church of the Resurrection calendar" loading="lazy" width="1000" height="600"
-      src="https://calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&amp;ctz=America%2FChicago"
-      sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    <p aria-hidden="true">${fallback}</p>
+    <iframe title="Church of the Resurrection calendar" loading="lazy" height="520"
+      src="${calendar}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+  </div>
+  <div class="fallback">
+    <a href="tel:+14024557015">${fallback}</a>
+    <a href="${calendar}">Open the calendar</a>
   </div>`
 }
 
@@ -26,44 +33,22 @@ function fill(template, values) {
   })
 }
 
-function link(item, path) {
-  return `<a href="${item.path}"${path === item.path ? ' aria-current="page"' : ''}>${item.title}</a>`
-}
-
 function navigation(path) {
-  return menu.map(item => !item.children ? link(item, path) :
-    `<div>${link(item, path)}
-      <details name="section">
-        <summary aria-label="More in ${item.title}"></summary>
-        <div>${item.children.map(child => link(child, path)).join('\n')}</div>
-      </details>
-    </div>`).join('\n')
+  const links = menu.map(item =>
+    `<a href="${item.path}"${path === item.path ? ' aria-current="page"' : ''}>${item.title}</a>`)
+  links.push(`<a class="button" href="${shared.donate}">Give</a>`)
+  return links.join('\n')
 }
 
-const sections = menu.filter(item => item.children)
-sections.push({ title: 'Contact', path: '/contact/', children: [
-  { title: 'Newsletter Signup', path: '/contact/newsletter-signup/' }
-] })
-
-function article(path, title, body) {
-  const section = sections.find(s => s.path === path || s.children.some(c => c.path === path))
-    ?? sections.find(s => path.startsWith(s.path) || (path.startsWith('/2023/') && s.path === '/about-us/'))
-  const links = section ? [section, ...section.children] : menu
-  const label = path.startsWith('/2023/') ? 'CoR News' : section && section.title !== title ? section.title : 'Church of the Resurrection'
-  return `<div class="page-title dark">
-      <div class="wrap"><p class="label">${label}</p><h1>${title}</h1></div>
-    </div>
-    <div class="wrap reading">
-      <article>${body}</article>
-      <nav aria-label="In this section"><p class="label">In this section</p>
-        ${links.map(item => link(item, path)).join('\n')}
-      </nav>
-    </div>
-    <nav class="closing dark" aria-label="Join us">
-      <a class="arrow" href="/contact/">Plan your visit</a>
-      <a class="arrow" href="${shared.donate}">Give</a>
-      <a class="arrow" href="/what-we-do/">Get Involved</a>
-    </nav>`
+function article(title, body) {
+  const links = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]
+    .map(([, id, label]) => `<a href="#${id}">${label}</a>`)
+  if (body.includes('id="newsletter"')) links.push('<a href="#newsletter">Weekly email</a>')
+  return `<div class="dark page-title"><h1 class="reading">${title}</h1></div>
+    <article class="reading">
+      ${links.length ? `<nav aria-label="On this page">${links.join('\n')}</nav>` : ''}
+      ${body}
+    </article>`
 }
 
 rmSync('dist', { recursive: true, force: true })
@@ -76,11 +61,11 @@ for (const file of globSync('**/*.html', { cwd: 'pages' }).sort()) {
   const home = path === '/'
   const url = base + path
   const title = home ? 'Church of the Resurrection | Episcopal Church in Omaha' : heading + ' | Church of the Resurrection, Omaha'
-  const summary = body.match(/<p>(.*?)<\/p>/)?.[1]?.replaceAll('<br>', ' ').replace(/<[^>]*>/g, '').replaceAll('"', '&quot;')
   const description = home ? 'We are a culturally diverse family united in God’s Love! Sunday worship at 10:30 a.m. at 3004 Belvedere Blvd., Omaha, and on YouTube Live.'
-    : summary?.length >= 40 && summary.length <= 180 ? summary : `${heading} at Church of the Resurrection Episcopal Church in North Omaha, Nebraska. 3004 Belvedere Blvd., Omaha, NE 68111.`
-  const page = fill(layout, { ...shared, title, description, url, type: path.startsWith('/2023/') ? 'article' : 'website',
-    navigation: navigation(path), content: fill(home ? body : article(path, heading, body), shared) })
+    : `${heading} at Church of the Resurrection Episcopal Church in North Omaha, Nebraska. 3004 Belvedere Blvd., Omaha, NE 68111.`
+  const content = fill(body, shared)
+  const page = fill(layout, { ...shared, title, description, url,
+    navigation: navigation(path), content: home ? content : article(heading, content) })
   mkdirSync(dirname('dist/' + file), { recursive: true })
   writeFileSync('dist/' + file, page + '\n')
   if (file !== '404.html') urls.push(`  <url><loc>${url}</loc></url>`)
