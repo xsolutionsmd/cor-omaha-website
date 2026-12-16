@@ -22,6 +22,7 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 - **Manage the church's DNS from Derek's Cloudflare account.** "add the churches domain to my cloudflare to manage from there then." He wanted any number of subdomains without adding a record each time, which WordPress's DNS does not allow. Keep every record "DNS only" so traffic goes straight to the server's Caddy. (Decided, December 16, 2026)
 - **Never touch the mail records.** Five Google MX records, the SPF record, DMARC and the Google site verification record stay exactly as they are.
 - **Do not cancel the WordPress Business plan until the new site is live on coromaha.org.** It is paid through October 16, 2027 ($300), so that date is the deadline, not a reason to rush.
+- **Keep a frozen static copy of the old WordPress site in [archive/wordpress-2026-12/](../archive/wordpress-2026-12/).** "create a version that is exactly what their old website was on wordpress incase we need to revert back to that with out subcribing again". Captured December 16, 2026 outside the regular site's container build, so it can be served directly from the Oracle server without renewing WordPress. (Decided, December 16, 2026)
 
 ## The site
 
