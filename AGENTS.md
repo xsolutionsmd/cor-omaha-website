@@ -17,7 +17,8 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 ## The facts
 
 - The church: 3004 Belvedere Blvd, Omaha, NE 68111, (402) 455-7015, cor.omaha@gmail.com. Priest and rector: the Rev. Toni Anderson.
-- The old site is on WordPress.com (account `coromaha`, Business plan, renews October 16, 2027). Its pages can still be read from `https://public-api.wordpress.com/wp/v2/sites/coromaha.org/pages`; images from `https://i0.wp.com/coromaha.org/wp-content/uploads/...`. The site itself answers this server with "429 Too Many Requests".
+- The new site went live at https://coromaha.org/ on December 16, 2026. It shares the `cor-omaha:8080` container with https://new.coromaha.org/, the preview marked noindex. `www` redirects to the public domain.
+- The old site is still on WordPress.com (Business plan, renews October 16, 2027). Its original pages and media were exported before launch.
 - Google Calendar supplies the agenda on Events and Get Help. Visit and Worship embeds Google Maps. Give links to Realm and Watch Online to YouTube. Contact and weekly signup use email instead of Constant Contact.
 - Derek is signed in to the church's Gmail and WordPress accounts on his own PC and forwards or screenshots what is needed. Agents have no working sign-in to either.
 - The domain's DNS is hosted by WordPress.com and only Derek can edit it (he is signed in on his PC). Records he added December 16, 2026: `@` and `new`, both A records to 129.213.141.197.
@@ -37,7 +38,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 1. coromaha.org already points at the Oracle server. Whatever the shared Caddy does for `coromaha.org` is what the public sees, so never remove that route without its replacement in the same reload. If Derek ever restores WordPress's default A records, the old site comes back at once.
 2. The mail records on coromaha.org are the church's email. Never edit or remove them.
 3. This repo is public. Logins, card details and people's personal details never go in tracked files; they belong in `docs/private.md`.
-4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Add this site's route; never recreate the gateway or touch another site's files. Back up `/opt/xsolutions-gateway/config/Caddyfile` into `/opt/xsolutions-gateway/backups/`, validate a staged copy, then reload. The copy of that file in the `xsolutions-website` repo is from September 2026 and far behind the server, so the server's file is the truth.
+4. The Oracle server hosts about 20 other live sites behind one Caddy gateway. Keep this site's two routes and the www redirect. Never recreate the gateway or touch another site's files. Back up `/opt/xsolutions-gateway/config/Caddyfile` into `/opt/xsolutions-gateway/backups/`, validate a staged copy, then reload. The copy of that file in the `xsolutions-website` repo is from September 2026 and far behind the server, so the server's file is the truth.
 5. The GitHub login on Malcolm's server cannot push files under `.github/workflows/` (it lacks the `workflow` permission). Derek's PC login can: send that one change there over the T3 link.
 
 ## Commands
