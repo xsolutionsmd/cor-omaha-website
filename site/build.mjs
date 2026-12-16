@@ -9,7 +9,7 @@ const read = name => readFileSync(name, 'utf8').trim()
 const base = 'https://coromaha.org'
 const layout = read('layout.html')
 const calendar = 'https://calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&amp;ctz=America%2FChicago&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0'
-const fallback = 'Calendar not showing? Call (402) 455-7015'
+const fallback = 'Can’t see the calendar? Call us at (402) 455-7015.'
 // Browsers keep the stylesheet for a day, so its address changes whenever its content does.
 const style = createHash('sha256').update(readFileSync('style.css')).digest('hex').slice(0, 10)
 const shared = {
@@ -17,7 +17,6 @@ const shared = {
   youtube: 'https://www.youtube.com/@churchoftheresurrectionepi9446/streams',
   directions: 'https://www.google.com/maps/dir/?api=1&amp;destination=3004+Belvedere+Blvd+Omaha+NE+68111',
   newsletter: read('newsletter.html'),
-  confirm: '<a class="confirm" href="tel:+14024557015">Call to confirm before you travel.</a>',
   calendar: `<div class="calendar">
     <p aria-hidden="true">${fallback}</p>
     <iframe title="Church of the Resurrection calendar" loading="lazy" height="520"
