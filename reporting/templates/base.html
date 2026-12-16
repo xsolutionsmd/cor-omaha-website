@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Website visits{% endblock %} | Church of the Resurrection</title>
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/report.css">
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <div class="brand">
+        <img src="/images/resurrection.png" width="150" height="208" alt="">
+        <span>Church <i>of the</i><br>Resurrection</span>
+      </div>
+      {% if signed_in %}
+        <form method="post" action="/signout"><button class="button outline">Sign out</button></form>
+      {% endif %}
+    </div>
+  </header>
+  {% block main %}{% endblock %}
+  <footer class="dark">
+    <div class="wrap">
+      <span>Church of the Resurrection · Omaha</span>
+      <a href="https://coromaha.org/">Visit the church website</a>
+    </div>
+  </footer>
+</body>
+</html>

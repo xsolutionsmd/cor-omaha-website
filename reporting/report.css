@@ -1,0 +1,100 @@
+body { line-height: 1.45 }
+.wrap, .masthead { max-width: 1096px; width: 100% }
+footer { border-top: 3px solid var(--gold); font-size: var(--t-ui) }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: 1rem; flex-wrap: wrap }
+button { cursor: pointer }
+.button { display: inline-flex; align-items: center; min-height: 50px }
+.paper, .report nav a {
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgb(17 35 56 / 4%);
+}
+.note, .dates, .heading p { color: var(--muted); font-size: var(--t-ui) }
+.login { display: grid; align-content: center; padding-block: clamp(24px, 6vw, 80px) }
+.entrance { display: grid; width: 100%; max-width: 560px; margin: auto; padding: 10px }
+.photo { overflow: hidden; border-radius: 4px; position: relative; height: 140px }
+.photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 56% }
+.fields { padding: clamp(12px, 4vw, 52px); align-self: center }
+.fields h1 { margin-block: 6px 16px }
+.label, [role=alert] { font-weight: 650; color: var(--wine) }
+.label { display: flex; align-items: center; gap: 12px }
+.label::before { content: ""; width: 36px; border-top: 2px solid var(--gold) }
+.fields form { margin: 24px 0 16px }
+label { display: block; font-weight: 650 }
+input, .fields button { width: 100%; font-size: 1.25rem }
+input { display: block; border: 1.5px solid var(--muted); margin: 6px 0 20px; border-radius: 4px; padding: 10px 12px; background: white; font: inherit; min-height: 54px }
+#code { letter-spacing: .2em; font-size: 1.5rem }
+.report { padding-block: clamp(22px, 3.5vw, 44px) 48px }
+.heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px }
+.report nav, .details { display: grid; gap: clamp(12px, 2vw, 24px) }
+.report nav { margin-top: 24px; grid-template-columns: 1fr 1fr }
+.report nav a {
+  display: grid;
+  padding: clamp(12px, 2vw, 24px) clamp(12px, 2.5vw, 32px);
+  text-decoration: none;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  line-height: 1.25;
+}
+.period { font-size: var(--t-lead); font-weight: 650 }
+.report nav a:not([aria-current]) .period { color: var(--link); text-decoration: underline; text-underline-offset: .18em }
+.dates { margin-top: 4px }
+.count { display: flex; gap: 0 8px; flex-wrap: wrap; align-items: baseline; margin-top: 12px }
+.count strong { font-size: clamp(2.375rem, 4vw, 3.25rem); font-weight: 600; line-height: 1 }
+.report nav a:hover { background: var(--surface) }
+.report nav [aria-current] { background: var(--ink); color: var(--paper) }
+.report nav [aria-current]:hover { background: var(--ink) }
+[aria-current] .dates { color: var(--surface) }
+[aria-current] .period::after { content: " ✓"; color: var(--paper) }
+.pantry { margin-block: 24px; padding: 20px 26px; background: var(--surface); border-left: 4px solid var(--wine) }
+.pantry h2 { font: 650 var(--t-h3)/1.25 var(--sans); color: var(--wine) }
+.pantry p, .details p { margin-top: 4px; max-width: none }
+.details section { padding: clamp(18px, 2.5vw, 32px) }
+.details h2 { font-size: clamp(1.875rem, 3vw, 2.125rem) }
+ul { padding: 0; margin: 18px 0 0; list-style: none }
+li { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: baseline }
+li + li { margin-top: 15px }
+li strong { font-weight: 650; font-variant-numeric: tabular-nums }
+progress { grid-column: 1 / -1; height: 8px; width: 100%; appearance: none; border: none; border-radius: 2px; overflow: hidden; background: var(--surface); color: var(--link) }
+progress::-webkit-progress-bar { background: var(--surface) }
+progress::-webkit-progress-value { background: var(--link) }
+progress::-moz-progress-bar { background: var(--link) }
+.highlight { --link: var(--wine); color: var(--wine); font-weight: 650 }
+.info { max-width: 76ch; margin-top: 24px }
+.empty { margin-top: 24px; padding: clamp(20px, 4vw, 52px); text-align: center }
+.empty svg { width: 72px; color: var(--wine); margin-bottom: 12px; stroke-width: 2.5 }
+.empty p { margin-inline: auto; max-width: 48ch }
+.empty a { margin-top: 24px }
+@media (min-width: 52rem) {
+  .entrance { grid-template-columns: 45% 1fr; max-width: 984px; padding: 14px }
+  .photo { height: auto }
+  .details { grid-template-columns: 1fr 1fr }
+  .pages { grid-row: span 2 }
+  .pages li + li { margin-top: 28px }
+  .pages progress { height: 12px }
+  .report nav a { grid-template-columns: 1fr auto; align-items: center }
+  .count { grid-area: 1 / 2 / 3 / 3; margin: 0 }
+}
+@media (max-width: 36rem) {
+  .masthead .button { padding-inline: 12px }
+  .report nav { gap: 8px; margin-top: 18px }
+  .report nav a { padding: 13px 10px }
+  .pantry { padding: 16px; margin-block: 16px }
+  .empty { margin-top: 16px }
+  .empty svg { width: 56px }
+  footer .wrap { align-items: start }
+}
+@media (max-width: 22rem) {
+  .report nav { grid-template-columns: 1fr }
+  .report nav a { grid-template-columns: 1fr auto }
+  .count { grid-area: 1 / 2 / 3 / 3; display: grid; margin: 0; text-align: right; font-size: var(--t-ui) }
+  .count strong { font-size: 1.875rem }
+}
+@media (max-width: 18rem) {
+  .report nav a, li { grid-template-columns: 1fr }
+  .count { grid-area: auto; text-align: left }
+  .paper, .details section, .fields { padding: 6px }
+  .button, .masthead .button, input { padding-inline: 3px }
+  .fields button { font-size: var(--t-ui) }
+}
