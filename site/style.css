@@ -126,7 +126,8 @@ header { background: var(--paper); border-bottom: var(--rule); position: relativ
 .brand img { width: 40px; flex: none }
 .wide { display: none; gap: 32px }
 header nav a:not(.button), summary, article nav a { color: var(--ink); font: 600 var(--t-ui)/1.3 var(--sans) }
-header a[aria-current] { text-decoration: underline 3px var(--wine) }
+nav a { text-decoration: none }
+.wide a[aria-current] { text-decoration: underline 3px var(--wine) }
 summary {
   cursor: pointer;
   list-style: none;
@@ -189,6 +190,7 @@ section.dark { border-block: var(--rule) }
   border: var(--line);
   border-radius: 4px;
 }
+.features span { display: flex; align-items: center; justify-content: space-between; gap: var(--s1) }
 .features figure { padding: 0; border: 0; box-shadow: none }
 .giving { padding-block: var(--s4); margin-top: var(--section); border-top: var(--line); gap: var(--s4) }
 .giving section + section { border-top: var(--line); padding-top: var(--s4) }
@@ -202,7 +204,7 @@ article { padding-block: 32px var(--section) }
 article:not(:has(nav)) { padding-block: 48px }
 article nav, article #newsletter, .card, .people section, .calendar, .map, .fallback { border: var(--line); border-radius: 4px; background: var(--paper) }
 article nav { padding: 14px var(--s2); margin-bottom: 32px; background: var(--surface) }
-article nav a { flex-grow: 1; padding: var(--s1) 14px; border: var(--line); border-radius: 4px; background: var(--paper); text-decoration-thickness: 1px }
+article nav a { flex-grow: 1; padding: var(--s1) 14px; border: var(--line); border-radius: 4px; background: var(--paper) }
 article > h2:not(nav + h2) { margin-top: 48px; padding-top: 32px; border-top: var(--line) }
 article h3 { margin-top: 32px }
 article h3:has(+ h3) { color: var(--muted); font: 500 var(--t-body)/1.4 var(--sans) }

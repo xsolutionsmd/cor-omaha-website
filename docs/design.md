@@ -34,16 +34,16 @@ The three old post addresses redirect to Events and their content is dropped.
 ## Get Help, in order
 
 1. Call and Directions buttons, with the church's "call ahead" line.
-2. Food pantry: "Dates and times come from the church's calendar. Look for Walk-in Pantry and Drive-Up Food Pantry. Call to confirm before you travel." Then the calendar list.
+2. Food pantry: "Pantry days are on our calendar below. Please call ahead." Then the calendar list.
 3. Little Free Pantry, in front of the church.
 4. Bus tickets.
 5. Free AARP tax help, always shown, because its own text says February to April.
-6. The full Food Security and North Omaha text, unsplit.
+6. Food Security and North Omaha, without repeating Little Free Pantry.
 7. A link to Get Involved for people who want to help.
 
 ## What updates itself
 
-- **In:** the church's Google Calendar in agenda (list) mode, on Events and Get Help only: `calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&ctz=America%2FChicago&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`, lazy-loaded. Printed behind the frame and repeated below it: "Calendar not showing? Call (402) 455-7015", plus "Open the calendar".
+- **In:** the church's Google Calendar in agenda (list) mode, on Events and Get Help only: `calendar.google.com/calendar/embed?src=cor.omaha%40gmail.com&ctz=America%2FChicago&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0`, lazy-loaded. Printed behind the frame and repeated below it: "Can’t see the calendar? Call us at (402) 455-7015.", plus "Open the calendar".
 - **In:** the church's YouTube streams link, and a lazy map on Visit and Worship with the address and a Directions link beside it.
 - **Out:** the month grid, any YouTube embed, "Live now" banners, countdowns, date-rule cards, a scheduled feed build, weekly news, a text-size toggle.
 
@@ -56,7 +56,7 @@ The three old post addresses redirect to Events and their content is dropped.
 
 ## Look
 
-- Warm ivory pages, paper cards, sand utility bars, charcoal text, navy bands and blue underlined links. Gold rules and card edges.
+- Warm ivory pages, paper cards, sand utility bars, charcoal text, navy bands and blue links. Gold rules and card edges.
 - Wine primary buttons (inverted on navy), navy outlines for secondary actions. No button underlines.
 - Self-hosted Cormorant for large headings, Source Sans 3 for subheadings and 20px body.
 - **Photos:** real ones only, framed with a mat, never wider than their true pixel width. All nine portraits share one size, 190px at most.
@@ -65,7 +65,7 @@ The three old post addresses redirect to Events and their content is dropped.
 
 ## Rules every page meets
 
-Nothing under 18px. Contrast 4.5:1 or better. Tap targets 48px tall. Text links underlined. No hover-only anything. Phone numbers tap to call and addresses tap to map. No sideways scroll at 200% zoom on a 320px screen. Visible focus ring. Same header and footer everywhere. Works with scripts off.
+Nothing under 18px. Contrast 4.5:1 or better. Tap targets 48px tall. Underline text links and contact details. Menus, chips, photo rows and buttons stand out by shape. No hover-only anything. Phone numbers tap to call and addresses tap to map. No sideways scroll at 200% zoom on a 320px screen. Visible focus ring. Same header and footer everywhere. Works with scripts off.
 
 ## Added and dropped
 
@@ -81,4 +81,4 @@ Nothing under 18px. Contrast 4.5:1 or better. Tap targets 48px tall. Text links 
 
 ## The risk to guard
 
-Someone travels to a closed pantry because the calendar is wrong, blank or misread. So: a tap-to-call "confirm before you travel" line beside every pantry mention, no typed pantry hours, help content that stands without the calendar, and a check that fails the build if Get Help loses its phone link.
+To prevent a trip to a closed pantry, keep a call-ahead line at the top of Get Help and beside the calendar. No typed pantry hours. Help must stand without the calendar. The build fails if Get Help loses its phone link.
