@@ -16,7 +16,7 @@ Dated. "Decided" means Derek agreed; "proposed" means an agent suggested it and 
 
 - **The preview lives at new.coromaha.org.** Derek added that A record (129.213.141.197) on December 16, 2026. Releases are checked against it, so it stays after the switch.
 - **coromaha.org already points at the server.** Derek saved the A record (name blank, 129.213.141.197) on December 16, 2026, before the new site existed. The domain stays registered at WordPress.com ($12 a year, renews June 28, 2027); `www` follows the root.
-- **Until the new site is released, the server bridges coromaha.org to WordPress.** The shared Caddy passes coromaha.org through to WordPress.com's servers (192.0.78.250 and .146) so visitors still see the old site. Replace that block with the new site's route when it is released, and never leave it in place past the WordPress plan's end. (December 16, 2026)
+- **coromaha.org has served the new site since December 16, 2026.** After the preview passed, the shared Caddy switched from the WordPress bridge to `cor-omaha:8080`. The `www` redirect, DNS, email and WordPress plan stayed unchanged.
 - **Never touch the mail records.** Five Google MX records, the SPF record, DMARC and the Google site verification record stay exactly as they are.
 - **Do not cancel the WordPress Business plan until the new site is live on coromaha.org.** It is paid through October 16, 2027 ($300), so that date is the deadline, not a reason to rush.
 
