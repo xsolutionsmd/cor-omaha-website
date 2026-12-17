@@ -20,7 +20,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 
 - The church: 3004 Belvedere Blvd, Omaha, NE 68111, (402) 455-7015, cor.omaha@gmail.com. Priest and rector: the Rev. Toni Anderson.
 - The code's main copy is Derek's Gitea, https://git.xsolutionsmd.com/xsolutionsmd/coromaha (`origin` here, since December 16, 2026; the GitHub copy keeps the name `cor-omaha-website`). It has two lasting branches, `main` (what is released) and `dev`; work branches come off `dev`. GitHub (`github` here) is a one-way mirror the server overwrites every minute.
-- The new site went live at https://coromaha.org/ on December 16, 2026 and runs through Roost on Derek's Oracle server (`https://roost.xsolutionsmd.com`, project `coromaha`, with `coromaha-dev.xsolutionsmd.com` and `coromaha-sandbox.xsolutionsmd.com`). The shared Caddy forwards both `coromaha.org` and `new.coromaha.org` (marked `X-Robots-Tag: noindex, nofollow`) to Roost's edge; `www` redirects to `coromaha.org`.
+- The new site went live at https://coromaha.org/ on December 16, 2026 and runs through Roost on Derek's Oracle server (`https://roost.xsolutionsmd.com`, project `coromaha`, production plus the rehearsal copy `coromaha-sandbox.xsolutionsmd.com`; no dev site now that it is live). The shared Caddy forwards both `coromaha.org` and `new.coromaha.org` (marked `X-Robots-Tag: noindex, nofollow`) to Roost's edge; `www` redirects to `coromaha.org`.
 - The old site is still on WordPress.com (Business plan, renews October 16, 2027). A full Jetpack backup from December 15, 2026 (database, pictures, theme, plugins) is in Derek's Google Drive; `docs/private.md` says where.
 - Google Calendar supplies the agenda on Events and Get Help. Visit and Worship embeds Google Maps. Give links to Realm and Watch Online to YouTube. Contact and weekly signup use email instead of Constant Contact.
 - Derek is signed in to the church's Gmail and WordPress accounts on his own PC and forwards or screenshots what is needed. Agents have no working sign-in to either.
@@ -50,7 +50,7 @@ The website for Church of the Resurrection Episcopal Church in Omaha, rebuilt of
 - Build: `node site/build.mjs` (Node 24, no install step). Output goes to `site/dist/`.
 - Check the staff report with `python -m unittest discover -s reporting` in its virtual environment.
 - Check: `node site/check.mjs` builds, serves the result and tests every page, old address, link and image. The container build runs it too.
-- Release: merge a pull request into `dev` (deploys to `coromaha-dev.xsolutionsmd.com`), then merge `dev` into `main` in Gitea. Roost builds the image on the Oracle server, rehearses it in `coromaha-sandbox.xsolutionsmd.com`, and deploys to production after Derek approves with his PIN at https://roost.xsolutionsmd.com. The old `cor-omaha-update` timer and GitHub release job are retired.
+- Release: merge a pull request into `dev`, then merge `dev` into `main` in Gitea. Roost builds the image on the Oracle server, rehearses it in `coromaha-sandbox.xsolutionsmd.com`, and deploys to production after Derek approves with his PIN at https://roost.xsolutionsmd.com. The old `cor-omaha-update` timer and GitHub release job are retired.
 
 <!-- roost:guide:start -->
 Read [docs/roost/sandbox-and-production.md](docs/roost/sandbox-and-production.md) before working on this app.

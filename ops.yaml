@@ -11,6 +11,6 @@ release:
 sandbox:
   internet: false
 dev:
-  enabled: true
+  enabled: false
   branch: dev
   deploy: deploy
